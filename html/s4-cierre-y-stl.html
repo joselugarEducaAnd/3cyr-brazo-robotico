@@ -2,8 +2,9 @@
 <html lang="es" id="exe-20260729BRAZOPAGE04">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="eXeLearning v4.0.5">
+<meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
 <title>S4 · Cierre y STL | Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
@@ -39,13 +40,15 @@
 </li>
 <li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s12-demo-y-portfolio.html" class="no-ch">S12 · Demo y portfolio</a>
+<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE04" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">5</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">14</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">5</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
 <div class="page-header"><h1 class="page-title">S4 · Cierre y STL</h1></div>
@@ -98,24 +101,47 @@
   varios con los nombres <code>brazo_1.stl</code>, <code>brazo_2.stl</code>…</p>
 </div>
 
+<div class="bloque bloque-resuelto">
+  <p class="bloque-titulo">Laminar en Bambu Studio</p>
+  <p>La impresora no entiende un STL: necesita las instrucciones capa a capa. Convertir el modelo en esas
+  instrucciones se llama <strong>laminar</strong>, y lo hacéis vosotros en <strong>Bambu Studio</strong>,
+  instalado en los ordenadores del aula. Seguid la ficha común del taller
+  <a href="https://joselugareducaand.github.io/impresion-3d-majuelo/html/bambu-lab-p1s.html" target="_blank" rel="noopener">«Imprimir en 3D en el taller · Bambu Lab P1S»</a>.
+  Vuestro brazo es de <strong>un solo color</strong>: el cambio de filamento de la ficha os lo saltáis.</p>
+  <ol>
+    <li>Nuevo proyecto con la impresora <strong>Bambu Lab P1S</strong> (boquilla de 0,4 mm) y filamento
+    <strong>PLA Basic</strong>. Si os pide iniciar sesión, saltadlo: no hace falta cuenta.</li>
+    <li>Quitad la <strong>torre de purga</strong>, como explica la ficha.</li>
+    <li>Importad <code>brazo.stl</code> (si tenéis varios STL, importadlos todos en el mismo proyecto).</li>
+    <li><strong>Orientad cada pieza</strong> apoyada sobre su cara más grande y plana. Si ninguna parte
+    queda en el aire, no hacen falta soportes.</li>
+    <li>Pulsad <strong>Laminar placa</strong>. En la vista previa, bajad y subid por las capas y mirad
+    que nada se imprima en el aire. Apuntad el <strong>tiempo</strong> y los <strong>gramos</strong> que
+    calcula: os servirán para el portfolio.</li>
+    <li>Exportad la placa laminada (la flecha junto a «Imprimir placa») con el nombre
+    <code>brazo.gcode.3mf</code>.</li>
+  </ol>
+</div>
+
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Qué se entrega hoy</p>
-  <p>Subid el archivo a la tarea <strong>«Diseño 3D del brazo»</strong> de Google Classroom y
-  <strong>pulsad «Entregar»</strong>. Esta tarea sí se cierra hoy: necesito los archivos
-  para lanzar las impresiones.</p>
+  <p>Subid los archivos a la tarea <strong>«Diseño 3D del brazo»</strong> de Google Classroom y
+  <strong>pulsad «Entregar»</strong>. Cada miembro del equipo entrega los mismos archivos. Esta tarea
+  sí se cierra hoy: necesito los archivos para lanzar las impresiones.</p>
   <ul>
     <li><code>brazo.stl</code> — el diseño completo.</li>
+    <li><code>brazo.gcode.3mf</code> — el diseño laminado en Bambu Studio.</li>
     <li><code>brazo_diseno.png</code> — una captura de TinkerCAD con las piezas a la vista.</li>
   </ul>
 </div>
 
 <div class="bloque bloque-nota">
   <p class="bloque-titulo">Cómo se imprimirá</p>
-  <p>Las piezas se imprimen en <strong>PLA</strong>, con capas de <strong>0,2 mm</strong> y un relleno del
-  <strong>20 %</strong>. Un juego completo tarda alrededor de <strong>dos horas</strong>, y hay que imprimir
-  el de todos los equipos. Por eso la impresión ocupa las <strong>sesiones 5 y 6</strong>: mientras
-  tanto programaréis el movimiento y calibraréis el sensor con los servos sueltos, sin estructura.
-  En la <strong>sesión 7</strong> tendréis las piezas para montar.</p>
+  <p>Las piezas se imprimen en <strong>PLA</strong> en las impresoras <strong>Bambu Lab P1S</strong> del
+  taller. Yo lanzo vuestro <code>brazo.gcode.3mf</code> entre esta sesión y la siguiente. En las
+  <strong>sesiones 5 y 6</strong> programaréis el movimiento y calibraréis el sensor con los servos
+  sueltos, sin estructura: no necesitan las piezas. En la <strong>sesión 7</strong> tendréis las piezas
+  para montar.</p>
 </div>
 </div>
 </div>

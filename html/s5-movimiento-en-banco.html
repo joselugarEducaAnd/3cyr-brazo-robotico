@@ -2,8 +2,9 @@
 <html lang="es" id="exe-20260729BRAZOPAGE06">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="eXeLearning v4.0.5">
+<meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
 <title>S5 · Movimiento en banco | Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
@@ -40,13 +41,15 @@
 </li>
 <li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s12-demo-y-portfolio.html" class="no-ch">S12 · Demo y portfolio</a>
+<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE06" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">6</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">14</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">6</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
 <div class="page-header"><h1 class="page-title">S5 · Movimiento en banco</h1></div>
@@ -164,14 +167,21 @@
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea · Los dos grados de libertad juntos</p>
-  <p>Ahora es cosa vuestra. Escribid un programa en el que:</p>
+  <p>Ahora es cosa vuestra. Tenéis tres mandos (SW1, SW2 y el potenciómetro) y dos articulaciones
+  (la base en el pin 7 y el antebrazo en el pin 8). <strong>Decidid en el equipo</strong>:</p>
   <ul>
-    <li>Los <strong>pulsadores muevan la base</strong> (servo del pin 7) a izquierda y derecha.</li>
-    <li>El <strong>potenciómetro controle la altura del antebrazo</strong> (servo del pin 8).</li>
-    <li>Los dos funcionen <strong>a la vez</strong>: podéis girar la base mientras subís el antebrazo.</li>
+    <li><strong>Qué mando mueve cada articulación, y por qué.</strong> ¿Qué movimiento necesita ir a
+    sitios fijos y cuál necesita poder pararse en cualquier punto?</li>
+    <li><strong>Entre qué ángulos se mueve cada una.</strong> Sacad los límites de vuestro boceto: dónde
+    chocaría cada pieza. Las prácticas guiadas usan 45°, 135° y 30-150 como ejemplo; los vuestros salen
+    de vuestro brazo.</li>
   </ul>
+  <p>Escribid un programa en el que los dos servos funcionen <strong>a la vez</strong>, cada uno con el
+  mando que hayáis elegido y dentro de vuestros límites. Apuntad la decisión (qué mando mueve cada
+  articulación, por qué y entre qué ángulos) junto al boceto: en la sesión 9 la pasaréis al portfolio,
+  en la sección 6, «Programa».</p>
   <p><strong>Mínimo para dar la tarea por hecha:</strong> los dos servos se mueven, cada uno con su
-  mando, sin salir de los límites de 30° a 150°.</p>
+  mando, sin salir de los límites que habéis decidido.</p>
   <p><strong>Si queréis ir más allá:</strong> haced que el LED rojo (pin 12) se encienda mientras un servo se está moviendo, o que la base se mueva <em>suavemente</em> hacia el ángulo pedido en vez de
   saltar de golpe.</p>
 </div>
@@ -182,7 +192,8 @@
   <ul>
     <li><code>brazo_movimiento_bloques.png</code> — captura de vuestro programa completo.</li>
     <li><code>brazo_movimiento.mp4</code> — vídeo de unos 30 segundos moviendo los dos servos con sus
-    mandos. Que se vea el <strong>papelito con las iniciales y el curso</strong>.</li>
+    mandos, grabado con el móvil si hoy lo he autorizado (si no, con el del aula). Que se vea el
+    <strong>papelito con las iniciales y el curso</strong>.</li>
   </ul>
   <p>Y guardad bien el proyecto <code>brazo movimiento</code>: en la sesión 8 lo cargaréis en el brazo ya
   montado.</p>

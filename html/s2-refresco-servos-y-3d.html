@@ -2,8 +2,9 @@
 <html lang="es" id="exe-20260729BRAZOPAGE02">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="eXeLearning v4.0.5">
+<meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
 <title>S2 · Refresco: servos y 3D | Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
@@ -40,13 +41,15 @@
 </li>
 <li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s12-demo-y-portfolio.html" class="no-ch">S12 · Demo y portfolio</a>
+<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE02" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">3</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">14</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">3</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
 <div class="page-header"><h1 class="page-title">S2 · Refresco: servos y 3D</h1></div>
@@ -123,31 +126,47 @@
 
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · Que el servo salude</p>
-  <p>Vamos a hacer que un servo vaya y venga entre 0° y 180°.</p>
+  <p>Vamos a hacer que un servo vaya y venga entre 30° y 150°.</p>
   <ol>
-    <li>Coge <strong>un</strong> servo y conéctalo al shield: cable <strong>naranja al pin 7</strong>,
+    <li>Coge <strong>un</strong> servo y conéctalo al shield: cable <strong>naranja al pin 8</strong>,
     <strong>rojo a 5V</strong>, <strong>marrón a GND</strong>. (Con el USB desconectado.)</li>
     <li>Conecta el USB. Entra en STEAMakersBlocks con tu usuario de clase y crea un
-    proyecto nuevo de tipo <strong>UNO</strong> llamado exactamente <code>brazo servo</code>.</li>
-    <li>Dentro de <strong>Bucle</strong>, encaja esta secuencia de cuatro bloques
-    <strong>Motor › Servo</strong>, todos con <strong>Pin 7</strong> y <strong>Retardo 500</strong>:
+    proyecto nuevo de tipo <strong>UNO</strong> llamado exactamente <code>servo saluda</code>.</li>
+    <li>Dentro de <strong>Bucle</strong>, encaja esta secuencia de tres bloques
+    <strong>Motor › Servo</strong>, todos con <strong>Pin 8</strong> y <strong>Retardo 500</strong>:
       <ul>
-        <li>Servo Pin 7 · Grados <strong>0</strong> · Retardo 500</li>
-        <li>Servo Pin 7 · Grados <strong>90</strong> · Retardo 500</li>
-        <li>Servo Pin 7 · Grados <strong>180</strong> · Retardo 500</li>
-        <li>Servo Pin 7 · Grados <strong>90</strong> · Retardo 500</li>
+        <li>Servo Pin 8 · Grados <strong>30</strong> · Retardo 500</li>
+        <li>Servo Pin 8 · Grados <strong>90</strong> · Retardo 500</li>
+        <li>Servo Pin 8 · Grados <strong>150</strong> · Retardo 500</li>
       </ul>
     </li>
     <li>Sube el programa a la placa.</li>
   </ol>
-  <p><strong>Resultado esperado:</strong> el eje del servo va a un extremo, al centro, al otro extremo y
-  vuelve al centro, una y otra vez. Si pones un trocito de cartón en el eje lo verás mucho mejor.</p>
+  <p><strong>Resultado esperado:</strong> el eje del servo va a un lado, al centro y al otro lado, una y
+  otra vez. Si pones un trocito de cartón en el eje lo verás mucho mejor.</p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Tarea · La secuencia de vuestra base</p>
+  <p>Ahora el servo será el de la <strong>base</strong> de vuestro brazo, en el <strong>pin 7</strong>.
+  Pensad dónde estarán las cosas en vuestra célula: la pieza delante del sensor, una bandeja a cada
+  lado. ¿A qué ángulos tiene que ir la base para atender cada sitio, y en qué orden?</p>
+  <ol>
+    <li>Pasad el cable naranja al <strong>pin 7</strong> (con el USB desconectado).</li>
+    <li>Cread un proyecto <strong>UNO</strong> llamado exactamente <code>brazo servo</code>.</li>
+    <li>Programad en <strong>Bucle</strong> la secuencia de ángulos que <strong>vosotros</strong> decidáis
+    para la base, con su retardo, y probadla en el servo.</li>
+  </ol>
+  <p>Cuando acabéis el boceto (parte 3), comprobad que esos ángulos casan con él. Si no, corregidlos
+  antes de hacer la captura. La secuencia de la práctica guiada no vale como entrega: tiene que salir de
+  vuestro boceto.</p>
 </div>
 
 <div class="bloque bloque-nota">
   <p class="bloque-titulo">Si no se mueve</p>
   <ul>
-    <li>¿El cable <strong>naranja</strong> está en el pin 7, y no en otro?</li>
+    <li>¿El cable <strong>naranja</strong> está en el pin del programa (el 8 en la práctica, el 7 en
+    vuestra tarea), y no en otro?</li>
     <li>¿El rojo en 5V y el marrón en GND? Si están cambiados, el servo se calienta: desconecta ya.</li>
     <li>¿Has subido el programa, o solo lo has escrito?</li>
     <li>¿El shield está bien encajado sobre el Arduino, sin ningún pin torcido?</li>
@@ -191,16 +210,18 @@
   <strong>Adjunta los archivos pero NO pulses «Entregar»</strong>: esa tarea sigue abierta hasta la
   sesión 11.</p>
   <ul>
-    <li><code>brazo_servo.png</code> — captura de los bloques de la práctica guiada.</li>
-    <li><code>brazo_boceto.jpg</code> — foto del boceto en papel, bien enfocada y con las medidas legibles.</li>
+    <li><code>brazo_servo.png</code> — captura de los bloques de <strong>vuestra</strong> secuencia de la
+    base (proyecto <code>brazo servo</code>), no de la práctica guiada.</li>
+    <li><code>brazo_boceto.jpg</code> — foto del boceto en papel, bien enfocada y con las medidas legibles
+    (con el móvil si hoy lo he autorizado, o con el del aula).</li>
   </ul>
   <p>Recuerda: los nombres de archivo van tal cual, <strong>sin vuestros nombres</strong>.</p>
 </div>
 
 <div class="bloque bloque-nota">
   <p class="bloque-titulo">Si acabas antes</p>
-  <p>Haz que el servo se mueva <strong>suavemente</strong> en vez de a saltos: en lugar de ir de 0° a
-  180° de golpe, usa el bloque <strong>contar</strong> (categoría <em>Control</em>) para recorrer los
+  <p>Haz que el servo se mueva <strong>suavemente</strong> en vez de a saltos: en lugar de ir de un
+  ángulo a otro de golpe, usa el bloque <strong>contar</strong> (categoría <em>Control</em>) para recorrer los
   ángulos de 5 en 5, con un retardo pequeño. Compara los dos movimientos: ¿cuál se parece más al de un
   robot de verdad?</p>
 </div>

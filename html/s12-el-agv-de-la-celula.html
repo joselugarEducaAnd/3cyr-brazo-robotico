@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20260729BRAZOPAGE14">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<title>S12 · El AGV de la célula | Misión ingeniería: construye tu brazo robótico</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20260729BRAZOPAGE14" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Inicio</a>
+</li>
+<li> <a href="../html/s1-robotica-industrial.html" class="no-ch">S1 · Robótica industrial</a>
+</li>
+<li> <a href="../html/s2-refresco-servos-y-3d.html" class="no-ch">S2 · Refresco: servos y 3D</a>
+</li>
+<li> <a href="../html/s3-diseno-3d.html" class="no-ch">S3 · Diseño 3D</a>
+</li>
+<li> <a href="../html/s4-cierre-y-stl.html" class="no-ch">S4 · Cierre y STL</a>
+</li>
+<li> <a href="../html/s5-movimiento-en-banco.html" class="no-ch">S5 · Movimiento en banco</a>
+</li>
+<li> <a href="../html/s6-calibracion-del-sensor.html" class="no-ch">S6 · Calibración del sensor</a>
+</li>
+<li> <a href="../html/s7-montaje-mecanico.html" class="no-ch">S7 · Montaje mecánico</a>
+</li>
+<li> <a href="../html/s8-montaje-electronico.html" class="no-ch">S8 · Montaje electrónico</a>
+</li>
+<li> <a href="../html/s9-prueba-y-error-i.html" class="no-ch">S9 · Prueba y error I</a>
+</li>
+<li> <a href="../html/s10-ciclo-de-clasificacion.html" class="no-ch">S10 · Ciclo de clasificación</a>
+</li>
+<li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
+</li>
+<li class="active"> <a href="../html/s12-el-agv-de-la-celula.html" class="active no-ch">S12 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
+</li>
+<li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
+</li>
+</ul>
+</nav><main id="20260729BRAZOPAGE14" class="page"> 
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">13</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
+
+<div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
+<div class="page-header"><h1 class="page-title">S12 · El AGV de la célula</h1></div>
+</header><div id="page-content-20260729BRAZOPAGE14" class="page-content">
+<article id="20260729BRAZOBLK014" class="box no-header">
+<header class="box-head no-icon">
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20260729BRAZOIDEV014" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260729BRAZOIDEV014&quot;}">
+<style>.exe-content{--chrome:#8a4b2a;--chrome-osc:#66371e;--chrome-tinte:#f3ebe5;--chrome-linea:#e2d0c4;}</style><div class="bloque bloque-teoria">
+  <p class="bloque-titulo">El robot que trae las piezas</p>
+  <p>Vuestro brazo ya clasifica, pero alguien tiene que traerle las piezas. En una fábrica lo hace un
+  <strong>AGV</strong>, un vehículo de guiado automático (lo visteis en la sesión 1). Hoy vais a
+  programar uno de verdad: el robot <strong>Maqueen Plus V2</strong>. Tiene que llevar las piezas
+  desde el «almacén» hasta la célula siguiendo una línea negra, y <strong>pararse</strong> si alguien
+  se cruza en su camino.</p>
+  <p>Fijaos en que su problema no es el de vuestro brazo:</p>
+  <table class="tabla-datos">
+    <thead><tr><th></th><th>Robot fijo (vuestro brazo)</th><th>AGV (el Maqueen)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Su problema</strong></td><td>llegar a un punto con precisión, dentro de su alcance</td><td>ir de un sitio a otro sin chocar</td></tr>
+      <tr><td><strong>Qué necesita saber</strong></td><td>a qué ángulo tiene que ir cada articulación</td><td>dónde está la ruta y si hay algo delante</td></tr>
+    </tbody>
+  </table>
+  <p>Un AGV de fábrica no se inventa caminos: sigue su ruta y, si detecta algo delante,
+  <strong>se para y espera</strong>. No intenta esquivarlo, porque no sabe qué hay a los lados. Su
+  seguridad es una <strong>distancia</strong>: a cuántos centímetros de un obstáculo se para. Esa
+  distancia no os la doy: la decidís vosotros midiendo.</p>
+</div>
+
+<div class="bloque bloque-nota">
+  <p class="bloque-titulo">Cuidado con el robot</p>
+  <ul>
+    <li>Lleva una <strong>batería de litio</strong> dentro. La carga y la manipulo solo yo: no la saquéis
+    ni la cambiéis.</li>
+    <li>Mientras programáis con el USB conectado, el robot va <strong>sobre una caja boca abajo</strong>,
+    con las ruedas en el aire: así no se escapa de la mesa.</li>
+    <li>La micro:bit del robot no se saca. Nada de dedos, pelo o cordones cerca de las ruedas en marcha.</li>
+    <li>Al acabar, el robot se devuelve <strong>apagado</strong> y en su caja.</li>
+  </ul>
+</div>
+
+<div class="bloque bloque-teoria">
+  <p class="bloque-titulo">Cómo ve el camino</p>
+  <p>Debajo, el Maqueen lleva <strong>cinco sensores de línea</strong> en fila: <code>L2</code>,
+  <code>L1</code>, <code>M</code> (el del medio), <code>R1</code> y <code>R2</code>. Cada uno dice si
+  tiene debajo la línea negra o el suelo blanco. Delante lleva un <strong>sensor de ultrasonidos</strong>,
+  que mide a cuántos centímetros está lo que tiene enfrente. Lo maneja una <strong>micro:bit</strong>,
+  la placa que ya programasteis con MakeCode en la unidad de Arduino.</p>
+  <p>Los bloques del robot están en la categoría <strong>DFRobotMaqueenPlusV2&amp;V3</strong>, que aparece
+  al añadir su extensión:</p>
+  <table class="tabla-datos">
+    <thead><tr><th>Bloque</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><code>inicializar el Maqueen</code></td><td>prepara el robot; va en <strong>al iniciar</strong></td></tr>
+      <tr><td><code>activar dos motores hacia adelante velocidad 50</code></td><td>mueve las ruedas; en el primer desplegable se elige <strong>motor izquierdo</strong>, <strong>motor derecho</strong> o <strong>dos motores</strong>, y la velocidad va de 0 a 255</td></tr>
+      <tr><td><code>detener dos motores</code></td><td>para las ruedas que elijas</td></tr>
+      <tr><td><code>estado del sensor de línea M</code></td><td>dice qué ve ese sensor: un número (0 o 1)</td></tr>
+      <tr><td><code>distancia en cm (pines TRIG P13 / ECHO P14)</code></td><td>lo que mide el ultrasonidos, en centímetros</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="bloque bloque-resuelto">
+  <p class="bloque-titulo">Práctica guiada · El AGV sigue la línea</p>
+  <p>En pareja, con un robot y un ordenador.</p>
+  <ol>
+    <li>Entrad en <code>makecode.microbit.org</code> y abrid <strong>Nuevo proyecto</strong>. Llamadlo
+    <code>agv linea</code>.</li>
+    <li>Pulsad <strong>Extensiones</strong> (dentro de la rueda de ajustes, o al final de la lista de
+    categorías), buscad <strong>Maqueen Plus V2</strong> y elegid la de DFRobot de la versión
+    <strong>V2</strong>. <strong>Ojo:</strong> con la extensión de la versión 1 los motores y los
+    sensores salen al revés.</li>
+    <li>En <strong>al iniciar</strong>, poned <code>inicializar el Maqueen</code>.</li>
+    <li><strong>Primero, mirad qué ve el sensor.</strong> En <strong>para siempre</strong>, poned
+    <code>mostrar número</code> con <code>estado del sensor de línea M</code> dentro. Pasad el programa
+    al robot (paso 6) y moved el robot con la mano encima de la línea y encima del blanco. Apuntad qué
+    número da sobre la línea negra.</li>
+    <li>Ahora cambiad <strong>para siempre</strong> por el seguidor de línea, con un bloque
+    <strong>si … entonces … si no</strong> de tres casos (se amplía con el <strong>+</strong>):
+      <ul>
+        <li><strong>Si</strong> el sensor <code>M</code> ve la línea → <code>activar dos motores hacia
+        adelante velocidad 50</code>.</li>
+        <li><strong>Si no, si</strong> el sensor <code>L1</code> ve la línea (la línea se ha ido a la
+        izquierda) → <code>detener motor izquierdo</code> y <code>activar motor derecho hacia adelante
+        velocidad 50</code>: el robot gira hacia la izquierda.</li>
+        <li><strong>Si no, si</strong> el sensor <code>R1</code> ve la línea → lo mismo, al revés.</li>
+      </ul>
+    </li>
+    <li><strong>Pasad el programa al robot:</strong> con el robot apagado y sobre la caja, conectad la
+    micro:bit por USB, pulsad los tres puntos junto a <strong>Descargar</strong> → <strong>Conectar
+    dispositivo</strong>, emparejadla y pulsad <strong>Descargar</strong>. (Si no conecta, pulsad
+    Descargar y arrastrad el archivo <code>.hex</code> a la unidad <strong>MICROBIT</strong>.)</li>
+    <li>Calibrad los sensores de línea <strong>sobre vuestra pista</strong> con el botón de calibración
+    del robot: os enseño cómo al empezar. Después desconectad el USB, encended el interruptor y poned el
+    robot en la línea.</li>
+  </ol>
+  <p><strong>Resultado esperado:</strong> el robot avanza siguiendo la línea y corrige solo en las curvas.
+  Si se sale en las curvas, bajad la velocidad.</p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Tarea · La parada de seguridad</p>
+  <p>Ahora es cosa vuestra: el AGV tiene que <strong>pararse si hay algo delante</strong> y seguir cuando
+  se quite. ¿A qué distancia? Eso lo decidís vosotros, midiendo.</p>
+  <ol>
+    <li>Mirad cómo mide el ultrasonidos: mostrad en la pantalla la <code>distancia en cm</code> y acercad
+    la mano o un estuche. Si da <strong>0</strong>, es que no le ha llegado el eco: pensad qué tiene que
+    hacer vuestro programa en ese caso.</li>
+    <li>Añadid al seguidor de línea la parada: <strong>si</strong> la distancia es menor que vuestra
+    distancia de detección → <code>detener dos motores</code>; <strong>si no</strong> → seguir la
+    línea.</li>
+    <li><strong>Medid.</strong> Poned un obstáculo en la pista (una caja plana), dejad que el robot avance
+    hacia él y medid con la regla a cuántos centímetros se queda parado. Repetidlo con al menos
+    <strong>dos velocidades</strong>: a más velocidad, más le cuesta frenar.</li>
+    <li><strong>Decidid</strong> la distancia de parada y la velocidad. ¿Qué pasaría si una persona se
+    cruzara de repente? Apuntad vuestras medidas y vuestra decisión: van al portfolio.</li>
+    <li>Al final de la línea está la célula, y ahí el robot también tiene que pararse. Pensad qué ven los
+    sensores de línea cuando la línea se acaba, y usadlo.</li>
+  </ol>
+  <p><strong>Mínimo para dar la tarea por hecha:</strong> el robot sigue la línea, se para ante un
+  obstáculo a la distancia que habéis decidido y vuelve a andar cuando se quita.</p>
+  <p><strong>Si queréis ir más allá:</strong> que el robot encienda sus luces mientras está parado por un
+  obstáculo, o que espere un par de segundos antes de volver a arrancar.</p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Tarea · El AGV en el portfolio</p>
+  <p>Ya en equipo, rellenad la sección 8 del portfolio, <strong>«El AGV de la célula»</strong>, con lo
+  que habéis hecho y medido hoy: la tabla de velocidades y distancias, la distancia de parada que
+  elegisteis y por qué, y la comparación entre vuestro brazo y el AGV (qué problema resuelve cada uno,
+  cómo sabe adónde tiene que ir y qué peligro tiene para las personas). Con vuestros datos: las frases
+  de esta página no sirven.</p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Qué se entrega hoy</p>
+  <p>Hoy no se sube nada a «Reto: brazo robótico». Lo de hoy va al <strong>portfolio</strong>:</p>
+  <ul>
+    <li><code>agv_bloques.png</code> — captura de los bloques de vuestro AGV, pegada en la sección 8.</li>
+  </ul>
+  <p>Antes de salir: robot <strong>apagado</strong> y en su caja.</p>
+</div>
+
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/s11-prueba-y-error-ii.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/s13-demo-y-portfolio.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class=""> <p> <span class="license-label">Licencia: </span><span class="license">creative commons: attribution - share alike</span></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>

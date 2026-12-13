@@ -2,8 +2,9 @@
 <html lang="es" id="exe-20260729BRAZOPAGE07">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="eXeLearning v4.0.5">
+<meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
 <title>S10 · Ciclo de clasificación | Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
@@ -40,13 +41,15 @@
 </li>
 <li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s12-demo-y-portfolio.html" class="no-ch">S12 · Demo y portfolio</a>
+<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE07" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">11</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">14</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">11</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
 <div class="page-header"><h1 class="page-title">S10 · Ciclo de clasificación</h1></div>
@@ -68,74 +71,65 @@
 </div>
 
 <div class="bloque bloque-teoria">
-  <p class="bloque-titulo">El ciclo completo</p>
-  <p>Un <strong>ciclo</strong> es la secuencia que el robot repite con cada pieza. El vuestro es este:</p>
-  <svg viewBox="0 0 700 430" role="img" aria-label="Diagrama de flujo del ciclo de clasificación: el bucle comprueba si se ha pulsado SW1; si no, vuelve a empezar; si sí, lee el sensor de luz, lleva la pieza a la bandeja clara o a la oscura, baja y sube la paleta, vuelve a 90° y el bucle empieza de nuevo" xmlns="http://www.w3.org/2000/svg">
-<rect x="0" y="0" width="700" height="430" fill="#fdfbf9"/>
-<defs><marker id="fl2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#555"/></marker></defs>
+  <p class="bloque-titulo">Cómo se dibuja un ciclo</p>
+  <p>Un <strong>ciclo</strong> es la secuencia que un automatismo repite una y otra vez. Antes de
+  programarlo se dibuja con un <strong>diagrama de flujo</strong>: los <strong>rombos</strong> son
+  preguntas (sí o no) y los <strong>rectángulos</strong>, acciones. Este es el de una barrera de
+  aparcamiento, otro automatismo que seguro que conocéis:</p>
+  <svg viewBox="0 0 700 400" role="img" aria-label="Diagrama de flujo de una barrera de aparcamiento: el bucle comprueba si hay un coche; si no, vuelve a empezar; si lo hay, comprueba si ha pagado; si ha pagado, sube la barrera, espera y la baja; si no, da un pitido; en los dos casos el bucle empieza de nuevo" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="700" height="400" fill="#fdfbf9"/>
+<defs><marker id="flb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#555"/></marker></defs>
 <rect x="240" y="12" width="220" height="36" rx="18" fill="#e8eef7" stroke="#2f568a" stroke-width="3"/>
-<text x="350" y="35" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#2f568a">Bucle (se repite siempre)</text>
-<line x1="350" y1="48" x2="350" y2="68" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
-<path d="M 350 72 L 470 112 L 350 152 L 230 112 Z" fill="#e8eef7" stroke="#2f568a" stroke-width="3"/>
-<text x="350" y="110" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2f568a">¿SW1 pulsado?</text>
-<text x="350" y="128" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2f568a">(pin 2)</text>
-<polyline points="470,112 640,112 640,30 468,30" fill="none" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
-<text x="520" y="102" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#a33">No</text>
-<line x1="350" y1="152" x2="350" y2="174" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
-<text x="366" y="168" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2e8b57">Sí</text>
-<rect x="248" y="178" width="204" height="40" rx="6" fill="#fff" stroke="#8a4b2a" stroke-width="3"/>
-<text x="350" y="203" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#123">Leer analógica Pin A1 (LDR)</text>
-<line x1="350" y1="218" x2="350" y2="238" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
-<path d="M 350 242 L 470 284 L 350 326 L 230 284 Z" fill="#fff7e6" stroke="#a67c1a" stroke-width="3"/>
-<text x="350" y="280" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#7a5a0e">¿valor &lt; umbral?</text>
-<text x="350" y="300" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#7a5a0e">(pieza oscura)</text>
-<line x1="230" y1="284" x2="162" y2="284" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
-<text x="196" y="274" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2e8b57">Sí</text>
-<line x1="470" y1="284" x2="538" y2="284" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
-<text x="504" y="274" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#a33">No</text>
-<rect x="32" y="260" width="128" height="48" rx="6" fill="#e7f2ec" stroke="#2e8b57" stroke-width="3"/>
-<text x="96" y="281" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f6e43">Base a 45°</text>
-<text x="96" y="299" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f6e43">bandeja oscura</text>
-<rect x="540" y="260" width="128" height="48" rx="6" fill="#fdeaea" stroke="#a33" stroke-width="3"/>
-<text x="604" y="281" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#a33">Base a 135°</text>
-<text x="604" y="299" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#a33">bandeja clara</text>
-<polyline points="96,308 96,344 604,344 604,308" fill="none" stroke="#555" stroke-width="3"/>
-<line x1="350" y1="344" x2="350" y2="364" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
-<rect x="220" y="368" width="260" height="38" rx="6" fill="#fff" stroke="#8a4b2a" stroke-width="3"/>
-<text x="350" y="392" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#123">Bajar paleta · subir · volver a 90°</text>
-<polyline points="220,387 12,387 12,30 232,30" fill="none" stroke="#555" stroke-width="3" marker-end="url(#fl2)"/>
+<text x="350" y="35" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" fill="#2f568a">Bucle (se repite siempre)</text>
+<line x1="350" y1="48" x2="350" y2="68" stroke="#555" stroke-width="3" marker-end="url(#flb)"/>
+<polygon points="350,70 470,110 350,150 230,110" fill="#fff" stroke="#2f568a" stroke-width="3"/>
+<text x="350" y="115" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#2f568a">¿Hay un coche?</text>
+<polyline points="470,110 640,110 640,30 462,30" fill="none" stroke="#555" stroke-width="3" marker-end="url(#flb)"/>
+<text x="555" y="102" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#555">No</text>
+<line x1="350" y1="150" x2="350" y2="178" stroke="#555" stroke-width="3" marker-end="url(#flb)"/>
+<text x="364" y="170" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#555">Sí</text>
+<polygon points="350,180 470,220 350,260 230,220" fill="#fff" stroke="#2f568a" stroke-width="3"/>
+<text x="350" y="225" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="bold" fill="#2f568a">¿Ha pagado?</text>
+<polyline points="230,220 125,220 125,278" fill="none" stroke="#555" stroke-width="3" marker-end="url(#flb)"/>
+<text x="178" y="212" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#555">Sí</text>
+<polyline points="470,220 575,220 575,278" fill="none" stroke="#555" stroke-width="3" marker-end="url(#flb)"/>
+<text x="522" y="212" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#555">No</text>
+<rect x="32" y="280" width="186" height="48" rx="6" fill="#e7f2ec" stroke="#2e8b57" stroke-width="3"/>
+<text x="125" y="300" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#2e8b57">Subir la barrera</text>
+<text x="125" y="318" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#2e8b57">esperar · bajarla</text>
+<rect x="482" y="280" width="186" height="48" rx="6" fill="#fdeaea" stroke="#a33" stroke-width="3"/>
+<text x="575" y="309" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#a33">Pitido: «pague primero»</text>
+<polyline points="125,328 125,360 575,360 575,328" fill="none" stroke="#555" stroke-width="3"/>
+<polyline points="350,360 350,384 12,384 12,30 232,30" fill="none" stroke="#555" stroke-width="3" marker-end="url(#flb)"/>
 </svg>
-  <p>Fijaos en la forma del programa: hay un <strong>condicional dentro de otro</strong>. Primero
-  compruebas si han pulsado el botón; solo si lo han pulsado, compruebas si la pieza es clara u oscura.
-  Eso se llama <strong>condicionales anidadas</strong> y es la estructura que usan casi todos los
-  automatismos.</p>
+  <p>Fijaos en la forma: hay un <strong>condicional dentro de otro</strong>. Primero se comprueba si hay
+  un coche; solo si lo hay, se comprueba si ha pagado. Eso se llama <strong>condicionales
+  anidadas</strong> y es la estructura que usan casi todos los automatismos, también los robots.</p>
 </div>
 
 <div class="bloque bloque-actividad">
-  <p class="bloque-titulo">Pruébalo tú: el ciclo, paso a paso</p>
-  <p>Elige si la pieza es clara u oscura y reproduce el ciclo. Compara cada paso con el diagrama de arriba.</p>
-<style>.cyr-brazo{width:100%;max-width:100%;border:1px solid #e2d0c4;border-radius:6px;height:830px;display:block}</style>
-<script>(function(){function ajusta(){var fs=document.querySelectorAll("iframe.cyr-brazo");for(var i=0;i<fs.length;i++){var f=fs[i];if(!f.getBoundingClientRect().width)continue;try{var d=f.contentDocument,a=d&&d.querySelector(".wg");if(!a)continue;var h=Math.ceil(a.getBoundingClientRect().height+24);if(h>200&&Math.abs(h-f.clientHeight)>4)f.style.height=h+"px";}catch(e){}}}document.addEventListener("click",function(){setTimeout(ajusta,120);setTimeout(ajusta,600);},true);window.addEventListener("load",function(){ajusta();setTimeout(ajusta,400);});window.addEventListener("resize",function(){setTimeout(ajusta,150);});setInterval(ajusta,1000);})();</script>
-<iframe class="cyr-brazo" name="" src="../content/resources/widgets/widget_brazo.html" title="Pruébalo tú: el ciclo, paso a paso" width="100%" loading="lazy"></iframe>
-  <p>En vuestro brazo los ángulos para bajar y subir la paleta dependen de cómo hayáis montado el servo: los de la simulación son orientativos.</p>
+  <p class="bloque-titulo">Tarea · El diagrama de vuestro ciclo</p>
+  <p>Vuestro brazo también tiene un ciclo, pero ese no os lo doy: lo diseñáis vosotros. Dibujad en papel
+  el diagrama de flujo de vuestro clasificador, con rombos y rectángulos como el de la barrera. Tiene que
+  responder a estas preguntas:</p>
+  <ul>
+    <li>¿Qué comprueba el brazo antes de empezar con una pieza?</li>
+    <li>¿Qué mide y cómo decide si la pieza es clara u oscura? (con vuestro umbral de la sesión 6)</li>
+    <li>¿Adónde gira la base con cada color? (con vuestros ángulos de la sesión 8)</li>
+    <li>¿Cómo empuja la paleta la pieza y cómo vuelve el brazo a su sitio?</li>
+  </ul>
+  <p><strong>Enseñádmelo antes de programar.</strong> Lo reviso con vosotros y, cuando esté bien,
+  pasáis a la tarea siguiente.</p>
 </div>
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea · El clasificador</p>
-  <p>Cread un proyecto <strong>UNO</strong> llamado <code>brazo clasificador</code> y programad el ciclo
-  entero. Podéis partir del condicional del proyecto <code>brazo sensor</code>.</p>
-  <p>La estructura, en palabras:</p>
-  <ol>
-    <li><strong>Si</strong> <code>Leer digital Pin 2</code> = Off (han puesto una pieza y pulsan SW1):
-      <ol>
-        <li>Leer <code>Leer analógica Pin A1</code> y guardarlo en una variable <code>luz</code>.</li>
-        <li><strong>Si</strong> <code>luz</code> &lt; vuestro umbral (el de la sesión 6) → base (pin 7) a <strong>45°</strong>.</li>
-        <li><strong>Si no</strong> → base (pin 7) a <strong>135°</strong>.</li>
-        <li>Bajar el antebrazo (pin 8), esperar, subirlo.</li>
-        <li>Volver la base a <strong>90°</strong>.</li>
-      </ol>
-    </li>
-  </ol>
+  <p>Cread un proyecto <strong>UNO</strong> llamado <code>brazo clasificador</code> y programad
+  <strong>vuestro diagrama tal cual</strong>: cada rombo será un <strong>si</strong> y cada rectángulo,
+  uno o varios bloques. Podéis partir del condicional del proyecto <code>brazo sensor</code>.</p>
+  <p>Un consejo: guardad la lectura del sensor en una variable antes de decidir, para usar el mismo valor
+  en todo el ciclo. Si al programar descubrís que el diagrama no funciona, cambiad primero el diagrama y
+  después el programa: los dos tienen que contar lo mismo.</p>
   <p><strong>Mínimo para dar la tarea por hecha:</strong> el brazo distingue las dos piezas y lleva cada
   una a un lado distinto, aunque haga falta colocársela a mano.</p>
   <p><strong>Si queréis ir más allá</strong>, elegid una o varias:</p>
@@ -155,7 +149,7 @@
     <tbody>
       <tr><td>Manda todas las piezas al mismo lado</td><td>el umbral está mal: vuelve a calibrar con el monitor serie</td></tr>
       <tr><td>Hace el ciclo varias veces de un tirón</td><td>falta un <code>Esperar</code> al final, o soltáis el pulsador tarde</td></tr>
-      <tr><td>El brazo se pasa y choca</td><td>reducid los ángulos: en vez de 45 y 135, probad 60 y 120</td></tr>
+      <tr><td>El brazo se pasa y choca</td><td>acercad al centro los ángulos de la base y comprobadlos con los límites que medisteis en la sesión 8</td></tr>
       <tr><td>Va bien y de pronto falla</td><td>¿ha cambiado la luz de la sala? Recalibrad</td></tr>
     </tbody>
   </table>
@@ -165,6 +159,8 @@
   <p class="bloque-titulo">Qué se entrega hoy</p>
   <p>A la tarea <strong>«Reto: brazo robótico»</strong>, <strong>sin pulsar «Entregar»</strong> todavía:</p>
   <ul>
+    <li><code>brazo_ciclo_diagrama.jpg</code> — foto de vuestro diagrama de flujo (con el móvil si hoy lo he
+    autorizado, o con el del aula).</li>
     <li><code>brazo_ciclo_bloques.png</code> — captura del programa del clasificador tal como lo tengáis
     al acabar la sesión.</li>
   </ul>

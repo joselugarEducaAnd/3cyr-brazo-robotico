@@ -2,8 +2,9 @@
 <html lang="es" id="exe-index">
 <head>
 <meta charset="utf-8">
-<meta name="generator" content="eXeLearning v4.0.5">
+<meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
 <title>Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
@@ -39,13 +40,15 @@
 </li>
 <li> <a href="html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
 </li>
-<li> <a href="html/s12-demo-y-portfolio.html" class="no-ch">S12 · Demo y portfolio</a>
+<li> <a href="html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+</li>
+<li> <a href="html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
 </li>
 <li> <a href="html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE00" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">1</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">14</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">1</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
 <div class="page-header"><h1 class="page-title">Inicio</h1></div>
@@ -67,7 +70,7 @@
   electrónica de Arduino, los sensores y el diseño 3D que ya has trabajado antes.</p>
 </div>
 
-<svg viewBox="0 0 700 300" role="img" aria-label="Brazo robótico con sus dos grados de libertad: giro de la base alrededor de un eje vertical y elevación del antebrazo alrededor de un eje horizontal" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 700 300" role="img" aria-label="El brazo robótico de la unidad: una base fija, un brazo y un antebrazo que se mueven y una paleta en la punta" xmlns="http://www.w3.org/2000/svg">
 <rect x="0" y="0" width="700" height="300" fill="#fdfbf9"/>
 <defs><marker id="brA" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f568a"/></marker><marker id="brB" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
 <ellipse cx="330" cy="258" rx="115" ry="20" fill="#d8cdc4" stroke="#8a4b2a" stroke-width="2"/>
@@ -82,17 +85,6 @@
 <rect x="568" y="136" width="36" height="26" rx="4" fill="#e8eef7" stroke="#2f568a" stroke-width="3"/>
 <text x="586" y="182" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="normal" fill="#2f568a">paleta</text>
 <path d="M 521.2 74.8 A 92 92 0 0 1 501.6 186.4" fill="none" stroke="#2e8b57" stroke-width="3" stroke-dasharray="7 4" marker-start="url(#brB)" marker-end="url(#brB)"/>
-<text x="610" y="50" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2e8b57">GDL 2</text>
-<text x="610" y="68" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="normal" fill="#2e8b57">elevación del antebrazo</text>
-<text x="610" y="85" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="normal" fill="#2e8b57">(eje horizontal)</text>
-<text x="250" y="196" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="bold" fill="#2f568a">GDL 1</text>
-<text x="250" y="214" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="normal" fill="#2f568a">giro de la base</text>
-<text x="250" y="231" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="normal" fill="#2f568a">(eje vertical)</text>
-<text x="140" y="60" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#8a4b2a">2 grados</text>
-<text x="140" y="84" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#8a4b2a">de libertad</text>
-<text x="140" y="118" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="normal" fill="#555">= 2 movimientos</text>
-<text x="140" y="138" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="normal" fill="#555">independientes</text>
-<text x="140" y="158" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="normal" fill="#555">= 2 servomotores</text>
 </svg>
 
 <div class="bloque bloque-teoria">
@@ -104,7 +96,9 @@
   <p>Cada sesión es independiente: empieza con una idea, sigue con una <strong>práctica guiada</strong>
   y termina con una <strong>tarea</strong> que hacéis vosotros. Mientras la impresora fabrica vuestras
   piezas (sesiones 5 y 6) trabajaréis con los servos sueltos, y al final habrá dos sesiones de
-  <strong>prueba y error</strong> para dejar el robot fino. Si os atascáis, al final de la unidad
+  <strong>prueba y error</strong> para dejar el robot fino. Antes de la demo final, en la
+  <strong>sesión 12</strong>, programaréis un robot que se mueve solo (un <strong>AGV</strong>) para
+  compararlo con vuestro brazo. Si os atascáis, al final de la unidad
   tenéis la <strong>Chuleta</strong> con el mapa del shield, los bloques y los problemas más comunes.</p>
 </div>
 
@@ -117,11 +111,13 @@
       <tr><td><strong>TinkerCAD</strong></td><td>diseñar las piezas en 3D</td><td>con el código de clase, en <code>tinkercad.com/joinclass</code></td></tr>
       <tr><td><strong>Arduino UNO + shield HY-M302</strong></td><td>el cerebro y los sensores</td><td>en el aula</td></tr>
       <tr><td><strong>2 servomotores SG90</strong></td><td>las dos articulaciones</td><td>en el aula</td></tr>
-      <tr><td><strong>Impresora 3D</strong></td><td>fabricar las piezas</td><td>la uso yo</td></tr>
+      <tr><td><strong>Bambu Studio</strong></td><td>preparar las piezas para la impresora (laminar)</td><td>instalado en los ordenadores del aula</td></tr>
+      <tr><td><strong>Impresoras 3D Bambu Lab P1S</strong></td><td>fabricar las piezas</td><td>las lanzo yo con vuestro archivo</td></tr>
+      <tr><td><strong>MakeCode + robot Maqueen Plus V2</strong></td><td>el AGV de la sesión 12</td><td>en <code>makecode.microbit.org</code>; el robot, en el aula</td></tr>
     </tbody>
   </table>
-  <p>Las dos herramientas funcionan <strong>en el navegador</strong>: no hay que instalar nada y podéis
-  seguir trabajando desde casa.</p>
+  <p>STEAMakersBlocks, TinkerCAD y MakeCode funcionan <strong>en el navegador</strong>: no hay que instalar
+  nada y podéis seguir trabajando desde casa.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -132,15 +128,15 @@
     <thead><tr><th>Tarea de Classroom</th><th>Qué recoge</th><th>Cuándo</th></tr></thead>
     <tbody>
       <tr><td><strong>Ficha de robótica industrial</strong></td><td>formulario de la sesión 1</td><td>S1</td></tr>
-      <tr><td><strong>Diseño 3D del brazo</strong></td><td>el archivo <code>brazo.stl</code></td><td>S3–S4</td></tr>
+      <tr><td><strong>Diseño 3D del brazo</strong></td><td><code>brazo.stl</code>, <code>brazo.gcode.3mf</code> y una captura</td><td>S3–S4</td></tr>
       <tr><td><strong>Reto: brazo robótico</strong></td><td>capturas, fotos y vídeos de la sesión 2 y de la 5 a la 11</td><td>S2 a S11</td></tr>
-      <tr><td><strong>Portfolio y exposición</strong></td><td>el portfolio digital del equipo</td><td>se empieza en S9 y se entrega en S12</td></tr>
+      <tr><td><strong>Portfolio y exposición</strong></td><td>el portfolio digital del equipo</td><td>se empieza en S9 y se entrega en S13</td></tr>
     </tbody>
   </table>
   <p><strong>Ojo con la tarea «Reto: brazo robótico»:</strong> vais subiendo archivos a lo largo de
   varias sesiones, así que <strong>no pulséis «Entregar» hasta la sesión 11</strong>. Si lo pulsáis antes,
   no podréis añadir lo que falta. Con el <strong>portfolio</strong> pasa lo mismo: lo vais rellenando desde
-  la sesión 9 y se entrega en la 12.</p>
+  la sesión 9 y se entrega en la 13.</p>
 </div>
 
 <div class="bloque bloque-nota">
@@ -151,6 +147,14 @@
   <p>En los <strong>vídeos</strong> se ve un papelito escrito a mano con vuestras
   <strong>iniciales y el curso</strong> (por ejemplo <code>J.L.G. · 3.º</code>). Sirve para saber que el
   vídeo es vuestro sin poner el nombre completo.</p>
+</div>
+
+<div class="bloque bloque-nota">
+  <p class="bloque-titulo">Fotos y vídeos: con qué se graban</p>
+  <p>Las fotos y los vídeos de las tareas los hacéis con el <strong>móvil</strong>, pero solo los días en
+  que lo autorizo (la autorización le llega a vuestra familia por Séneca el día anterior), y solo para
+  grabar el brazo: <strong>sin personas</strong>. Si no tenéis móvil o no tenéis permiso, grabáis con el
+  móvil del aula. Después lo subís a la tarea de Classroom.</p>
 </div>
 
 <div class="bloque bloque-nota">
