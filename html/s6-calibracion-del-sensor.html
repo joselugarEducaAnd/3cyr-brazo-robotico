@@ -70,13 +70,16 @@
 
 <div class="bloque bloque-teoria">
   <p class="bloque-titulo">El sensor de luz (LDR)</p>
-  <p>El shield lleva un <strong>LDR</strong> en el pin <strong>A1</strong>. Es una resistencia que cambia
+  <p>El shield lleva un <strong>LDR</strong> en el pin <strong>A1</strong>: el sensor de luz que ya usaste
+  en la unidad de Arduino (sus siglas, en inglés, quieren decir «resistencia que depende de la luz»). Es una resistencia que cambia
   según la luz que recibe, así que sirve para saber si lo que tiene delante es claro u oscuro:</p>
   <ul>
     <li>Pieza <strong>clara</strong> → refleja mucha luz → el valor sube.</li>
     <li>Pieza <strong>oscura</strong> → refleja poca luz → el valor baja.</li>
   </ul>
-  <p>Se lee con <code>Leer analógica Pin A1</code> y da un número de 0 a 1023.</p>
+  <p>Se lee con <code>Leer analógica Pin A1</code> y da un número de 0 a 1023. Para que el brazo decida
+  solo, el programa compara esa lectura con un <strong>umbral</strong>, la nota de corte que ya usaste en
+  la unidad de Arduino: por encima del umbral, la pieza es clara; por debajo, oscura.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -94,10 +97,12 @@
   la luz que haya en el sitio donde esté vuestro brazo. Hay que medirlo. Esto se llama
   <strong>calibrar</strong> y es lo que se hace con cualquier sensor real.</p>
   <ol>
-    <li>Cread un proyecto <strong>UNO</strong> llamado <code>brazo sensor</code>. En <strong>Bucle</strong>, <em>escribir en el puerto serie</em>
-    <code>Leer analógica Pin A1</code>, y debajo <code>Esperar 300 milisegundos</code>.
-    (El bloque del puerto serie está en <em>Comunicaciones › Puerto serie</em>.)</li>
-    <li>Subid el programa y abrid el <strong>monitor serie</strong>.</li>
+    <li>Cread un proyecto <strong>UNO</strong> llamado <code>brazo sensor</code>. En <strong>Inicializar</strong>, el bloque
+    <code>Iniciar Baudios</code> con 9600 (viene en 2400), como en la unidad de Arduino. En
+    <strong>Bucle</strong>, el bloque <code>Enviar</code> con <code>Leer analógica Pin A1</code> dentro, y
+    debajo <code>Esperar 300 milisegundos</code>. (Los dos bloques del puerto serie están en
+    <em>Comunicaciones › Puerto serie</em>.)</li>
+    <li>Subid el programa y abrid el <strong>monitor serie</strong> (el icono de la lupa), también a 9600.</li>
     <li>Poned una <strong>pieza clara</strong> bajo el sensor. Apuntad el valor: ______</li>
     <li>Poned una <strong>pieza oscura</strong>. Apuntad el valor: ______</li>
     <li>Vuestro <strong>umbral</strong> es el punto medio entre los dos. Por ejemplo, si sale 700 y 300,
@@ -124,7 +129,8 @@
   <p>Ahora que conocéis vuestro umbral, que el Arduino lo use para decidir. Añadid al proyecto
   <code>brazo sensor</code>, dentro de <strong>Bucle</strong>:</p>
   <ul>
-    <li><strong>Si</strong> <code>Leer analógica Pin A1</code> &lt; vuestro umbral → pieza
+    <li><strong>Si</strong> <code>Leer analógica Pin A1</code> &lt; vuestro umbral (con el primero de los dos
+    <strong>=</strong> de <em>Lógica</em>, cambiado a &lt;) → pieza
     <strong>oscura</strong>: encended el <strong>LED rojo (pin 12)</strong> y apagad el azul.</li>
     <li><strong>Si no</strong> → pieza <strong>clara</strong>: encended el <strong>LED azul (pin 13)</strong>
     y apagad el rojo.</li>
@@ -133,13 +139,13 @@
   LED que se enciende.</p>
   <p><strong>Si queréis ir más allá:</strong> que el <strong>zumbador (pin 5)</strong> dé un pitido corto
   cuando la pieza sea oscura.</p>
-  <p>Este condicional será el corazón del clasificador en la sesión 10: guardad el proyecto.</p>
+  <p>Este condicional será el corazón del clasificador: guardad el proyecto.</p>
 </div>
 
 <div class="bloque bloque-nota">
   <p class="bloque-titulo">El umbral no es para siempre</p>
   <p>Con el brazo ya montado, en otra mesa o un día con otra luz, el umbral puede cambiar. No pasa nada:
-  ya sabéis medirlo. En la sesión 11 lo volveréis a comprobar.</p>
+  ya sabéis medirlo. Antes de la prueba final del clasificador lo volveréis a comprobar.</p>
 </div>
 
 <div class="bloque bloque-actividad">

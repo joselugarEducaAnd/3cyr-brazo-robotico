@@ -87,6 +87,9 @@
 
 <div class="bloque bloque-teoria">
   <p class="bloque-titulo">Los mandos que tenéis</p>
+  <p>Son los mismos mandos del shield que usaste en la unidad de Arduino. La tabla dice, para cada uno,
+  en qué pin está, con qué bloque se lee y qué devuelve: la usaréis para escribir las condiciones del
+  programa.</p>
   <table class="tabla-datos">
     <thead><tr><th>Mando</th><th>Pin</th><th>Bloque para leerlo</th><th>Qué devuelve</th></tr></thead>
     <tbody>
@@ -108,9 +111,11 @@
   centro.</p>
   <p>Cread un proyecto <strong>UNO</strong> llamado <code>brazo movimiento</code>. En <strong>Bucle</strong>:</p>
   <ol>
-    <li>Un bloque <strong>si … si no … si no</strong> (categoría <em>Control</em>; se amplía con la
-    ruedecita del bloque).</li>
-    <li>Para cada condición, usad el bloque de comparar <strong>=</strong> (categoría <em>Lógica</em>):
+    <li>Un bloque <strong>si … hacer … sino</strong> (categoría <em>Lógica</em>) con una rama
+    <strong>sino si</strong> más, que se añade con el <strong>+</strong> del bloque, como en la unidad de
+    Arduino. Así tiene tres casos: SW1 pulsado, SW2 pulsado y ninguno.</li>
+    <li>Para cada condición, usad el bloque de comparar <strong>=</strong> (categoría <em>Lógica</em>;
+    de los dos que hay, el segundo, el que solo compara si dos cosas son iguales o distintas):
     a la izquierda, <code>Leer digital Pin …</code>, y a la derecha, el valor <strong>Off</strong> (también en
     <em>Lógica</em>). Así la condición quiere decir «está pulsado».</li>
     <li><strong>Si</strong> <code>Leer digital Pin 2</code> = <strong>Off</strong> (SW1 pulsado) →
@@ -161,8 +166,8 @@
   piezas chocarán en los extremos. Dejad el programa preparado desde hoy: cambiad el bloque a
   <code>mapear … a 30 150</code> y usad también ángulos entre 30° y 150° con los pulsadores. Así el brazo
   nunca saldrá de su zona segura. Esto es exactamente lo que en un robot industrial se llama
-  <strong>limitar el volumen de trabajo</strong>. En la sesión 8 ajustaréis estos límites a vuestro brazo
-  real.</p>
+  <strong>limitar el volumen de trabajo</strong>. Cuando montéis el brazo, ajustaréis estos límites a
+  vuestro brazo real.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -178,8 +183,8 @@
   </ul>
   <p>Escribid un programa en el que los dos servos funcionen <strong>a la vez</strong>, cada uno con el
   mando que hayáis elegido y dentro de vuestros límites. Apuntad la decisión (qué mando mueve cada
-  articulación, por qué y entre qué ángulos) junto al boceto: en la sesión 9 la pasaréis al portfolio,
-  en la sección 6, «Programa».</p>
+  articulación, por qué y entre qué ángulos) junto al boceto: más adelante la pasaréis al portfolio,
+  a la sección 6, «Programa».</p>
   <p><strong>Mínimo para dar la tarea por hecha:</strong> los dos servos se mueven, cada uno con su
   mando, sin salir de los límites que habéis decidido.</p>
   <p><strong>Si queréis ir más allá:</strong> haced que el LED rojo (pin 12) se encienda mientras un servo se está moviendo, o que la base se mueva <em>suavemente</em> hacia el ángulo pedido en vez de
@@ -195,7 +200,7 @@
     mandos, grabado con el móvil si hoy lo he autorizado (si no, con el del aula). Que se vea el
     <strong>papelito con las iniciales y el curso</strong>.</li>
   </ul>
-  <p>Y guardad bien el proyecto <code>brazo movimiento</code>: en la sesión 8 lo cargaréis en el brazo ya
+  <p>Y guardad bien el proyecto <code>brazo movimiento</code>: lo cargaréis en el brazo cuando esté
   montado.</p>
 </div>
 </div>

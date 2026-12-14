@@ -101,7 +101,8 @@
   que mide a cuántos centímetros está lo que tiene enfrente. Lo maneja una <strong>micro:bit</strong>,
   la placa que ya programasteis con MakeCode en la unidad de Arduino.</p>
   <p>Los bloques del robot están en la categoría <strong>DFRobotMaqueenPlusV2&amp;V3</strong>, que aparece
-  al añadir su extensión:</p>
+  al añadir su extensión. La tabla recoge los que vais a usar hoy: cómo se llama cada bloque y para qué
+  sirve.</p>
   <table class="tabla-datos">
     <thead><tr><th>Bloque</th><th>Para qué sirve</th></tr></thead>
     <tbody>
@@ -130,7 +131,10 @@
     al robot (paso 6) y moved el robot con la mano encima de la línea y encima del blanco. Apuntad qué
     número da sobre la línea negra.</li>
     <li>Ahora cambiad <strong>para siempre</strong> por el seguidor de línea, con un bloque
-    <strong>si … entonces … si no</strong> de tres casos (se amplía con el <strong>+</strong>):
+    <strong>si … entonces … si no</strong> de tres casos (se amplía con el <strong>+</strong>).
+    «El sensor ve la línea» se escribe con el bloque de comparar <code>0 = 0</code> de
+    <em>Lógica</em>: a un lado, <code>estado del sensor de línea</code> con su sensor, y al otro, el número
+    que apuntasteis sobre la línea negra.
       <ul>
         <li><strong>Si</strong> el sensor <code>M</code> ve la línea → <code>activar dos motores hacia
         adelante velocidad 50</code>.</li>
@@ -162,11 +166,14 @@
     hacer vuestro programa en ese caso.</li>
     <li>Añadid al seguidor de línea la parada: <strong>si</strong> la distancia es menor que vuestra
     distancia de detección → <code>detener dos motores</code>; <strong>si no</strong> → seguir la
-    línea.</li>
+    línea. La <strong>distancia de detección</strong> es el número que ponéis en el programa: cuando el
+    ultrasonidos mide menos, el robot frena. La <strong>distancia de parada</strong> es a la que se queda
+    de verdad del obstáculo, y suele ser menor, porque el robot sigue avanzando un poco mientras frena.</li>
     <li><strong>Medid.</strong> Poned un obstáculo en la pista (una caja plana), dejad que el robot avance
     hacia él y medid con la regla a cuántos centímetros se queda parado. Repetidlo con al menos
     <strong>dos velocidades</strong>: a más velocidad, más le cuesta frenar.</li>
-    <li><strong>Decidid</strong> la distancia de parada y la velocidad. ¿Qué pasaría si una persona se
+    <li><strong>Decidid</strong> la distancia de parada y la velocidad (y, con ellas, la distancia de
+    detección que ponéis en el programa). ¿Qué pasaría si una persona se
     cruzara de repente? Apuntad vuestras medidas y vuestra decisión: van al portfolio.</li>
     <li>Al final de la línea está la célula, y ahí el robot también tiene que pararse. Pensad qué ven los
     sensores de línea cuando la línea se acaba, y usadlo.</li>

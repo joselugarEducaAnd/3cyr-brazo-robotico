@@ -63,7 +63,8 @@
 <style>.exe-content{--chrome:#8a4b2a;--chrome-osc:#66371e;--chrome-tinte:#f3ebe5;--chrome-linea:#e2d0c4;}</style><div class="bloque bloque-teoria">
   <p class="bloque-titulo">Hoy se toca</p>
   <p>Ya tenéis las piezas impresas. Hoy se juntan con los servos: solo la <strong>mecánica</strong>. El
-  Arduino y los cables llegan en la sesión 8. Es una sesión muy física y en la que más cosas se pueden
+  cableado definitivo llega en la sesión siguiente: hoy solo conectaréis cada servo un momento para
+  centrarlo. Es una sesión muy física y en la que más cosas se pueden
   romper, así que id despacio.</p>
 </div>
 
@@ -87,7 +88,7 @@
     <strong>No lo metáis a la fuerza</strong>: rompéis la pieza.</li>
     <li>Comprobad que la cruceta del servo encaja en el agujero del antebrazo.</li>
   </ol>
-  <p>Si algo no encaja de ninguna manera, apuntadlo y avisad: la sesión 9 está pensada para ajustar y,
+  <p>Si algo no encaja de ninguna manera, apuntadlo y avisad: más adelante hay una sesión pensada para ajustar y,
   si hace falta, reimprimir piezas sueltas.</p>
 </div>
 
@@ -111,7 +112,10 @@
 <div class="bloque bloque-nota">
   <p class="bloque-titulo">El truco del centrado</p>
   <p>Antes de encajar una pieza en la cruceta de un servo, <strong>llevad el servo a 90°</strong> con el
-  programa <code>brazo servo</code> de la sesión 2, dejando un solo bloque Servo a 90°. Así, cuando montéis la pieza en su posición central, tendréis 90° de recorrido
+  programa <code>brazo servo</code> de la sesión 2: con el USB desconectado, conectad ese servo al pin 7;
+  dejad en <strong>Bucle</strong> un solo bloque, <code>Servo Pin 7 · Grados 90 · Retardo 500</code>, y
+  subid el programa. Cuando el servo se quede quieto, desconectad el USB y el servo, y ya podéis encajar
+  la pieza. Haced lo mismo con el otro servo. Así, cuando montéis la pieza en su posición central, tendréis 90° de recorrido
   a cada lado. Si la montáis con el servo en un extremo, os quedaréis sin recorrido hacia ese lado.</p>
 </div>
 

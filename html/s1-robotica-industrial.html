@@ -69,7 +69,7 @@
   <p class="bloque-titulo">Antes de construir, entender</p>
   <p>Un robot no es «un aparato que se mueve». En ingeniería, un robot es una máquina cuyos movimientos
   se pueden <strong>describir con precisión</strong>: cuántos movimientos distintos puede hacer, de qué
-  tipo son y hasta dónde llega. Hoy vas a aprender ese lenguaje. Lo necesitarás en la sesión 3, cuando
+  tipo son y hasta dónde llega. Hoy vas a aprender ese lenguaje. Lo necesitarás cuando
   tengas que decidir la forma de tu brazo.</p>
 </div>
 
@@ -104,7 +104,12 @@
 
 <div class="bloque bloque-teoria">
   <p class="bloque-titulo">2. Tipos de articulación</p>
-  <p>Las articulaciones de un robot son de dos familias:</p>
+  <p>Las articulaciones de un robot son de dos familias. En una articulación de
+  <strong>rotación</strong>, la pieza gira alrededor de un eje, como tu antebrazo alrededor del codo o
+  una puerta alrededor de sus bisagras; cuánto se mueve se mide en grados. En una articulación
+  <strong>prismática</strong>, la pieza se desliza en línea recta sin girar, como un cajón al abrirse;
+  cuánto se mueve se mide en milímetros. La tabla resume las dos: qué hace cada una, en qué unidad se
+  mide su movimiento y un ejemplo que conoces.</p>
   <table class="tabla-datos">
     <thead><tr><th>Tipo</th><th>Qué hace</th><th>Se mide en</th><th>Ejemplo cotidiano</th></tr></thead>
     <tbody>
@@ -141,6 +146,17 @@
   <p>Según cómo se combinan sus articulaciones, un robot industrial adopta una
   <strong>forma</strong> u otra. Cada una barre un <strong>volumen de trabajo</strong> distinto (el
   espacio al que llega la herramienta) y sirve mejor para unas tareas que para otras.</p>
+  <p>Fíjate primero en los dos extremos. Si todas las articulaciones son prismáticas, la herramienta
+  solo se mueve a lo largo, a lo ancho y en altura, como el cabezal de una impresora 3D: llega a
+  cualquier punto de una caja, y esa forma se llama <strong>cartesiana</strong>. Si todas son de
+  rotación, como en un brazo humano o en un robot de soldadura de coches, la forma se llama
+  <strong>angular</strong> (o antropomórfica, que quiere decir «con forma humana»). Entre los dos
+  extremos están las mezclas de giros y deslizamientos: la <strong>cilíndrica</strong>, la
+  <strong>esférica</strong> y la <strong>SCARA</strong> (siglas en inglés de «brazo robótico de montaje
+  con flexibilidad selectiva»).</p>
+  <p>La tabla recoge las cinco: en cada fila, qué articulaciones lleva, qué forma tiene el espacio al
+  que llega y para qué se usa. Te servirá para la ficha de hoy y, más adelante, para decidir en el
+  portfolio cuál es la de vuestro brazo.</p>
   <table class="tabla-datos">
     <thead><tr><th>Configuración</th><th>Articulaciones</th><th>Volumen de trabajo</th><th>Se usa para</th></tr></thead>
     <tbody>
@@ -151,9 +167,7 @@
       <tr><td><strong>Angular</strong> (antropomórfica)</td><td>todas de rotación</td><td>casi una esfera</td><td>soldadura y pintura de coches</td></tr>
     </tbody>
   </table>
-  <p>Un robot de soldadura de coches es de tipo <strong>angular</strong>: todas sus articulaciones son de
-  rotación, como las de un brazo humano. Una impresora 3D, en cambio, es <strong>cartesiana</strong>:
-  sus tres ejes se deslizan en línea recta. ¿Qué configuración tiene vuestro brazo? Lo justificaréis en el
+  <p>¿Qué configuración tiene vuestro brazo? Lo justificaréis en el
   portfolio, comparándolo con al menos otra configuración.</p>
 </div>
 
@@ -214,8 +228,9 @@
     robot no sirve.</li>
     <li><strong>Carga máxima:</strong> cuánto peso puede mover sin perder precisión. Un SG90 como los
     vuestros mueve unos pocos gramos; un robot de fábrica, cientos de kilos.</li>
-    <li><strong>Precisión y repetibilidad:</strong> si le pides mil veces el mismo punto, ¿acaba
-    siempre en el mismo sitio? En la industria se mide en centésimas de milímetro.</li>
+    <li><strong>Precisión y repetibilidad:</strong> la precisión es lo cerca que se queda del punto
+    que le pides; la repetibilidad responde a otra pregunta: si le pides mil veces el mismo punto, ¿acaba
+    siempre en el mismo sitio? En la industria las dos se miden en centésimas de milímetro.</li>
     <li><strong>Velocidad:</strong> cuánto tarda en completar un ciclo.</li>
   </ul>
 </div>
@@ -226,7 +241,9 @@
   moderno hay otra familia: los <strong>AGV</strong> (del inglés <em>Automated Guided Vehicles</em>,
   vehículos de guiado automático). Son robots que <strong>se desplazan solos</strong> transportando
   material.</p>
-  <p>La diferencia clave no es que tengan ruedas, sino <strong>de qué trata su problema</strong>:</p>
+  <p>La diferencia clave no es que tengan ruedas, sino <strong>de qué trata su problema</strong>. La tabla
+  compara las dos familias en tres puntos: qué problema resuelve cada una, qué datos la definen y qué
+  peligro tiene. Cómo se guía un AGV lo tienes justo debajo.</p>
   <table class="tabla-datos">
     <thead><tr><th></th><th>Robot fijo (un brazo de fábrica)</th><th>AGV</th></tr></thead>
     <tbody>
@@ -239,8 +256,10 @@
   pintada</strong> en el suelo. Los modernos usan <strong>láser</strong> contra reflectores de las
   paredes, o directamente construyen un <strong>mapa del almacén</strong> y se localizan en él. Los
   robots que mueven las estanterías en los almacenes de venta por internet son AGV.</p>
-  <p>En una fábrica de verdad los dos trabajan juntos: el AGV trae la caja hasta la célula, y el brazo
-  fijo coge las piezas de dentro. En la <strong>sesión 12</strong> programaréis un AGV de verdad y lo
+  <p>En una fábrica de verdad los dos trabajan juntos: el AGV trae la caja hasta la <strong>célula
+  robotizada</strong> (el puesto de trabajo donde uno o varios robots hacen una tarea, con sus piezas, sus
+  bandejas y sus protecciones), y el brazo fijo coge las piezas de dentro. Más adelante programaréis un
+  AGV de verdad y lo
   compararéis con vuestro brazo usando datos medidos por vosotros.</p>
 </div>
 
@@ -274,7 +293,7 @@
     <li><strong>Seguridad:</strong> un brazo industrial trabaja dentro de una jaula o con sensores que
     lo paran si alguien entra. No es un detalle: es obligatorio.</li>
   </ul>
-  <p>Volveréis sobre esto en la sesión 13, cuando presentéis vuestro robot.</p>
+  <p>Volveréis sobre esto al final de la unidad, cuando presentéis vuestro robot.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -291,7 +310,7 @@
   <p><strong>«Construid una célula robotizada capaz de separar piezas claras de piezas oscuras sin que
   nadie las toque.»</strong></p>
   <p>Tenéis: un Arduino con su shield, dos servomotores, una impresora 3D y doce sesiones. Os doy
-  <strong>diez piezas blancas y diez negras</strong> del tamaño de la paleta. En la mesa habrá una
+  <strong>diez piezas blancas y diez negras</strong> del tamaño de la paleta (la pieza de la punta del brazo que las empuja). En la mesa habrá una
   <strong>marca</strong> donde se coloca cada pieza, a la vista del sensor de luz del shield, y una
   <strong>bandeja a cada lado</strong> donde la paleta tiene que dejarla: os enseño la disposición en
   clase. Antes de

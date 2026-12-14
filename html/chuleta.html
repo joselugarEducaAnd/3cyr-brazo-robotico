@@ -103,7 +103,7 @@
       <tr><td>encender un LED</td><td><code>Escribir digital Pin · On/Off</code></td><td>Entrada/Salida</td></tr>
       <tr><td>traducir 0-1023 a 0-180</td><td><code>mapear … de … a …</code></td><td>Matemáticas</td></tr>
       <tr><td>que no se pase de un límite</td><td><code>limitar … entre … y …</code></td><td>Matemáticas</td></tr>
-      <tr><td>tomar una decisión</td><td><code>si … si no</code></td><td>Control</td></tr>
+      <tr><td>tomar una decisión</td><td><code>si … hacer … sino</code> (con el + añades «sino si»)</td><td>Lógica</td></tr>
       <tr><td>repetir un número de veces</td><td><code>contar con i desde … hasta …</code></td><td>Control</td></tr>
       <tr><td>hacer una pausa</td><td><code>Esperar … milisegundos</code></td><td>Tiempo</td></tr>
       <tr><td>ver valores mientras funciona</td><td>bloques del puerto serie</td><td>Comunicaciones › Puerto serie</td></tr>
@@ -112,7 +112,8 @@
   </table>
   <p>Los dos bloques fijos de todo programa son <strong>Inicializar</strong> (se ejecuta una vez, al
   encender) y <strong>Bucle</strong> (se repite sin parar). En esta unidad
-  <strong>Inicializar puede ir vacío</strong>: el bloque Servo ya lleva su pin dentro.</p>
+  <strong>Inicializar puede ir vacío</strong>: el bloque Servo ya lleva su pin dentro. Solo cuando uséis
+  el puerto serie lleva el bloque <code>Iniciar Baudios</code> con 9600.</p>
 </div>
 
 <div class="bloque bloque-teoria">
