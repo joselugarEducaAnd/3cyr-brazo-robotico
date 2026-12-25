@@ -25,31 +25,33 @@
 </li>
 <li> <a href="../html/s3-diseno-3d.html" class="no-ch">S3 · Diseño 3D</a>
 </li>
-<li> <a href="../html/s4-cierre-y-stl.html" class="no-ch">S4 · Cierre y STL</a>
+<li> <a href="../html/s4-brazo-y-antebrazo.html" class="no-ch">S4 · Brazo y antebrazo</a>
 </li>
-<li> <a href="../html/s5-movimiento-en-banco.html" class="no-ch">S5 · Movimiento en banco</a>
+<li> <a href="../html/s5-cierre-y-stl.html" class="no-ch">S5 · Cierre y STL</a>
 </li>
-<li> <a href="../html/s6-calibracion-del-sensor.html" class="no-ch">S6 · Calibración del sensor</a>
+<li> <a href="../html/s6-movimiento-en-banco.html" class="no-ch">S6 · Movimiento en banco</a>
 </li>
-<li> <a href="../html/s7-montaje-mecanico.html" class="no-ch">S7 · Montaje mecánico</a>
+<li> <a href="../html/s7-calibracion-del-sensor.html" class="no-ch">S7 · Calibración del sensor</a>
 </li>
-<li> <a href="../html/s8-montaje-electronico.html" class="no-ch">S8 · Montaje electrónico</a>
+<li> <a href="../html/s8-montaje-mecanico.html" class="no-ch">S8 · Montaje mecánico</a>
 </li>
-<li> <a href="../html/s9-prueba-y-error-i.html" class="no-ch">S9 · Prueba y error I</a>
+<li> <a href="../html/s9-montaje-electronico.html" class="no-ch">S9 · Montaje electrónico</a>
 </li>
-<li> <a href="../html/s10-ciclo-de-clasificacion.html" class="no-ch">S10 · Ciclo de clasificación</a>
+<li> <a href="../html/s10-prueba-y-error-i.html" class="no-ch">S10 · Prueba y error I</a>
 </li>
-<li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
+<li> <a href="../html/s11-ciclo-de-clasificacion.html" class="no-ch">S11 · Ciclo de clasificación</a>
 </li>
-<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+<li> <a href="../html/s12-prueba-y-error-ii.html" class="no-ch">S12 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
+<li> <a href="../html/s13-el-agv-de-la-celula.html" class="no-ch">S13 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s14-demo-y-portfolio.html" class="no-ch">S14 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE02" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">3</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">3</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">16</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
 <div class="page-header"><h1 class="page-title">S2 · Refresco: servos y 3D</h1></div>
@@ -62,15 +64,24 @@
 <div class="box-content">
 <div id="20260729BRAZOIDEV002" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20260729BRAZOIDEV002&quot;}">
 <style>.exe-content{--chrome:#8a4b2a;--chrome-osc:#66371e;--chrome-tinte:#f3ebe5;--chrome-linea:#e2d0c4;}</style><div class="bloque bloque-teoria">
-  <p class="bloque-titulo">Hoy recuperas dos cosas que ya sabes</p>
-  <p>Esta sesión no trae nada nuevo: recupera el <strong>servomotor</strong> de la unidad de Arduino y el
-  <strong>modelado en TinkerCAD</strong>. Son las dos piernas sobre las que se sostiene el resto del
-  proyecto, así que merece la pena dedicarles una sesión entera antes de meterse en harina.</p>
+  <p class="bloque-titulo">El servo y el plano de vuestro brazo</p>
+  <p>Antes de dibujar el brazo en el ordenador necesitáis tres cosas: saber cómo se mueve un
+  <strong>servo</strong>, tener un <strong>plano en papel</strong> y saber hacer un
+  <strong>agujero en TinkerCAD</strong>. Hoy las hacemos en este orden:</p>
+  <table class="tabla-datos">
+    <thead><tr><th>Paso</th><th>Qué hacéis</th><th>Para qué</th><th>¿Cuenta para la nota?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. El servo saluda</strong></td><td>seguís la práctica con un servo</td><td>ver que el servo va al ángulo que le pides y se queda</td><td>No</td></tr>
+      <tr><td><strong>2. El boceto</strong></td><td>dibujáis el brazo en papel, con medidas</td><td>saber dónde va cada pieza</td><td>Sí, en el reto</td></tr>
+      <tr><td><strong>3. Los ángulos de la base</strong></td><td>programáis el servo con los ángulos de vuestro boceto</td><td>comprobar que la base llega a los tres sitios</td><td>Sí, en el reto</td></tr>
+      <tr><td><strong>4. El llavero</strong></td><td>cada persona hace un llavero en TinkerCAD</td><td>practicar los agujeros que haréis en la sesión 3</td><td>No</td></tr>
+    </tbody>
+  </table>
 </div>
 
 <div class="bloque bloque-teoria">
-  <p class="bloque-titulo">Parte 1 · El servomotor, en dos minutos</p>
-  <p>Un <strong>servomotor</strong> no es un motor normal. A un motor normal le das corriente y gira sin
+  <p class="bloque-titulo">Paso 1 · Qué es un servomotor</p>
+  <p>Quizá ya lo has usado; si no, aquí lo aprendes desde cero. Un <strong>servomotor</strong> no es un motor normal. A un motor normal le das corriente y gira sin
   parar. A un servo le pides un <strong>ángulo</strong> y él se coloca ahí y se queda.</p>
   <ul>
     <li>El recorrido va de <strong>0° a 180°</strong>. El centro es <strong>90°</strong>.</li>
@@ -146,22 +157,6 @@
   otra vez. Si pones un trocito de cartón en el eje lo verás mucho mejor.</p>
 </div>
 
-<div class="bloque bloque-actividad">
-  <p class="bloque-titulo">Tarea · La secuencia de vuestra base</p>
-  <p>Ahora el servo será el de la <strong>base</strong> de vuestro brazo, en el <strong>pin 7</strong>.
-  Pensad dónde estarán las cosas en vuestra célula: la pieza delante del sensor, una bandeja a cada
-  lado. ¿A qué ángulos tiene que ir la base para atender cada sitio, y en qué orden?</p>
-  <ol>
-    <li>Pasad el cable naranja al <strong>pin 7</strong> (con el USB desconectado).</li>
-    <li>Cread un proyecto <strong>UNO</strong> llamado exactamente <code>brazo servo</code>.</li>
-    <li>Programad en <strong>Bucle</strong> la secuencia de ángulos que <strong>vosotros</strong> decidáis
-    para la base, con su retardo, y probadla en el servo.</li>
-  </ol>
-  <p>Cuando acabéis el boceto (parte 3), comprobad que esos ángulos casan con él. Si no, corregidlos
-  antes de hacer la captura. La secuencia de la práctica guiada no vale como entrega: tiene que salir de
-  vuestro boceto.</p>
-</div>
-
 <div class="bloque bloque-nota">
   <p class="bloque-titulo">Si no se mueve</p>
   <ul>
@@ -173,44 +168,64 @@
   </ul>
 </div>
 
-<div class="bloque bloque-teoria">
-  <p class="bloque-titulo">Parte 2 · Refresco de TinkerCAD</p>
-  <p>Para volver a coger soltura con el modelado 3D vas a rehacer el <strong>reto del llavero</strong>:
-  una placa con tu inicial en relieve y un agujero pasante. En una sola pieza repasas las cuatro
-  destrezas que necesitarás en la sesión siguiente:</p>
-  <ul>
-    <li>Mover, girar y escalar formas.</li>
-    <li>Unir varias formas con <strong>Agrupar</strong>.</li>
-    <li>Hacer agujeros con el modo <strong>Hueco</strong>.</li>
-    <li><strong>Alinear</strong> y medir con la <strong>Regla</strong>.</li>
-  </ul>
-  <p>Tienes los pasos detallados en la ficha de refresco.</p>
-  <p>Para entrar en TinkerCAD, ve a
-  <a href="https://www.tinkercad.com/joinclass" target="_blank" rel="noopener">tinkercad.com/joinclass</a>
-  y escribe el <strong>código de clase</strong>. No hace falta ninguna cuenta.</p>
-</div>
-
 <div class="bloque bloque-actividad">
-  <p class="bloque-titulo">Parte 3 · El boceto del brazo</p>
+  <p class="bloque-titulo">Paso 2 · El boceto del brazo</p>
   <p>Antes de modelar nada, el equipo dibuja <strong>a mano, en papel</strong>, cómo va a ser su brazo.
   Un boceto no es un dibujo bonito: es una herramienta para no perder tiempo después.</p>
-  <p>Vuestro boceto tiene que tener:</p>
+  <p>Dibujadlo <strong>de perfil</strong> (visto de lado). Tiene que tener:</p>
   <ul>
     <li>Las <strong>cuatro piezas</strong>: la base (apoya en la mesa y lleva el servo que gira), el
     brazo (sube desde la base y sujeta el segundo servo), el antebrazo (lo mueve el segundo servo) y la
     paleta (va en la punta del antebrazo y empuja la pieza).</li>
     <li><strong>Dónde va cada servo</strong> y hacia dónde mira su eje.</li>
     <li><strong>Medidas en milímetros</strong> de cada pieza. No hace falta que sean perfectas, pero sí
-    que sean realistas: medid el servo con una regla antes de escribirlas.</li>
-    <li>Una flecha por cada articulación, indicando en qué sentido gira.</li>
+    que sean realistas: poned un servo encima del papel para haceros una idea del tamaño. En la sesión 3
+    las afinaréis.</li>
+    <li>Una <strong>flecha por cada articulación</strong>, indicando en qué sentido gira.</li>
   </ul>
+  <p>Al lado, dibujad <strong>la mesa vista desde arriba</strong>: la base en el centro, la pieza delante
+  del sensor de luz y una bandeja a cada lado. El sensor está en el shield, y el shield no va encima de la
+  base: va en la mesa, junto a ella.</p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Paso 3 · Los ángulos de vuestra base</p>
+  <p>Ahora el servo será el de la <strong>base</strong> de vuestro brazo, en el <strong>pin 7</strong>.
+  Mirad vuestro boceto: ¿a qué ángulo gira la base para ponerse delante del sensor? ¿Y para cada bandeja?</p>
+  <ol>
+    <li>Pasad el cable naranja al <strong>pin 7</strong> (con el USB desconectado).</li>
+    <li>Cread un proyecto <strong>UNO</strong> llamado exactamente <code>brazo servo</code>.</li>
+    <li>Programad en <strong>Bucle</strong> esos tres ángulos, en el orden en que los hará el brazo, con su
+    retardo.</li>
+    <li>Probadlo. Está bien si el servo apunta a los tres sitios de vuestro dibujo.</li>
+  </ol>
+  <p>La secuencia de la práctica guiada no vale como entrega: tiene que salir de vuestro boceto.</p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Paso 4 · El llavero en TinkerCAD</p>
+  <p>Cada persona hace un <strong>llavero</strong>: una placa con su inicial en relieve y un agujero que la
+  atraviesa. Con una sola pieza practicas lo que vas a necesitar en la sesión 3. Es para practicar: no se entrega.</p>
+  <ol>
+    <li>Entra en
+    <a href="https://www.tinkercad.com/joinclass" target="_blank" rel="noopener">tinkercad.com/joinclass</a>
+    con el <strong>código de clase</strong> (no hace falta ninguna cuenta), crea un diseño nuevo y llámalo <code>llavero</code>.</li>
+    <li><strong>Escalar.</strong> Arrastra un <strong>Cubo</strong> y ponle 40 × 25 × 4 mm. Es la placa.</li>
+    <li>Arrastra tu inicial (panel <em>Letras y símbolos</em>) y ponle unos 18 mm de alto y 3 mm de grueso.</li>
+    <li><strong>Alinear.</strong> Selecciona la placa y la inicial, pulsa <code>L</code> y céntralas.</li>
+    <li><strong>Subir.</strong> Levanta la inicial 4 mm, para que quede encima de la placa.</li>
+    <li><strong>Hueco.</strong> Pon en una esquina un <strong>Cilindro</strong> de 5 mm de diámetro y 10 mm de alto, y cámbialo a
+    <strong>Hueco</strong>.</li>
+    <li><strong>Agrupar.</strong> Selecciónalo todo y pulsa <code>Ctrl+G</code>. El cilindro hace el agujero.</li>
+    <li><strong>Medir.</strong> Pon la <strong>Regla</strong> en una esquina y comprueba que mide 40 × 25 mm.</li>
+  </ol>
 </div>
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Qué se entrega hoy</p>
-  <p>Todo esto va a la tarea <strong>«Reto: brazo robótico»</strong> de Google Classroom.
-  <strong>Adjunta los archivos pero NO pulses «Entregar»</strong>: esa tarea sigue abierta hasta la
-  sesión 11.</p>
+  <p>Todo esto va a la tarea <strong>«Reto: brazo robótico»</strong> de Moodle.
+  Los sube <strong>una sola persona del equipo</strong> y pulsa <strong>Guardar cambios</strong>. <strong>NO pulséis «Enviar tarea»</strong>: esa tarea sigue abierta hasta la
+  sesión 12.</p>
   <ul>
     <li><code>brazo_servo.png</code> — captura de los bloques de <strong>vuestra</strong> secuencia de la
     base (proyecto <code>brazo servo</code>), no de la práctica guiada.</li>

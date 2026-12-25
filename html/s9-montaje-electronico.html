@@ -5,7 +5,7 @@
 <meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="exe-pass-score" content="5">
-<title>S8 · Montaje electrónico | Misión ingeniería: construye tu brazo robótico</title>
+<title>S9 · Montaje electrónico | Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
 <script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
@@ -25,34 +25,36 @@
 </li>
 <li> <a href="../html/s3-diseno-3d.html" class="no-ch">S3 · Diseño 3D</a>
 </li>
-<li> <a href="../html/s4-cierre-y-stl.html" class="no-ch">S4 · Cierre y STL</a>
+<li> <a href="../html/s4-brazo-y-antebrazo.html" class="no-ch">S4 · Brazo y antebrazo</a>
 </li>
-<li> <a href="../html/s5-movimiento-en-banco.html" class="no-ch">S5 · Movimiento en banco</a>
+<li> <a href="../html/s5-cierre-y-stl.html" class="no-ch">S5 · Cierre y STL</a>
 </li>
-<li> <a href="../html/s6-calibracion-del-sensor.html" class="no-ch">S6 · Calibración del sensor</a>
+<li> <a href="../html/s6-movimiento-en-banco.html" class="no-ch">S6 · Movimiento en banco</a>
 </li>
-<li> <a href="../html/s7-montaje-mecanico.html" class="no-ch">S7 · Montaje mecánico</a>
+<li> <a href="../html/s7-calibracion-del-sensor.html" class="no-ch">S7 · Calibración del sensor</a>
 </li>
-<li class="active"> <a href="../html/s8-montaje-electronico.html" class="active no-ch">S8 · Montaje electrónico</a>
+<li> <a href="../html/s8-montaje-mecanico.html" class="no-ch">S8 · Montaje mecánico</a>
 </li>
-<li> <a href="../html/s9-prueba-y-error-i.html" class="no-ch">S9 · Prueba y error I</a>
+<li class="active"> <a href="../html/s9-montaje-electronico.html" class="active no-ch">S9 · Montaje electrónico</a>
 </li>
-<li> <a href="../html/s10-ciclo-de-clasificacion.html" class="no-ch">S10 · Ciclo de clasificación</a>
+<li> <a href="../html/s10-prueba-y-error-i.html" class="no-ch">S10 · Prueba y error I</a>
 </li>
-<li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
+<li> <a href="../html/s11-ciclo-de-clasificacion.html" class="no-ch">S11 · Ciclo de clasificación</a>
 </li>
-<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+<li> <a href="../html/s12-prueba-y-error-ii.html" class="no-ch">S12 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
+<li> <a href="../html/s13-el-agv-de-la-celula.html" class="no-ch">S13 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s14-demo-y-portfolio.html" class="no-ch">S14 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE11" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">9</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">10</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">16</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
-<div class="page-header"><h1 class="page-title">S8 · Montaje electrónico</h1></div>
+<div class="page-header"><h1 class="page-title">S9 · Montaje electrónico</h1></div>
 </header><div id="page-content-20260729BRAZOPAGE11" class="page-content">
 <article id="20260729BRAZOBLK011" class="box no-header">
 <header class="box-head no-icon">
@@ -82,11 +84,39 @@
 
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Paso 1 · Colocar el Arduino y cablear</p>
-  <p>Fijad el Arduino con el shield sobre la base (con tornillos o con cinta de doble cara), con el
-  conector USB hacia fuera para poder enchufarlo. Antes de fijarlo, comprobad que las patillas de abajo del shield
-  <strong>no tocan la parte metálica del conector USB</strong>: si la tocan, hay un cortocircuito y algún pulsador
-  deja de responder (separad un poco el shield o poned cinta aislante sobre el USB). Después, con el USB desconectado, conectad los dos
-  servos al shield:</p>
+  <p>El Arduino con el shield va <strong>en la mesa, al lado de la base</strong>. Encima no cabe, y el brazo chocaría con él.</p>
+  <svg viewBox="0 0 700 340" role="img" aria-label="Vista desde arriba: la base, el recorrido de la paleta, la pieza y, por fuera de ese recorrido, el Arduino con el shield" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="700" height="340" fill="#fdfbf9"/>
+<rect x="127.8" y="129.5" width="81.0" height="81.0" fill="#e9c9b2" stroke="#66371e" stroke-width="2" />
+<circle cx="175" cy="170" r="7" fill="#2f568a"/>
+<text x="166.9" y="199.7" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="14" fill="#66371e" font-weight="bold">base</text>
+<path d="M 264 297 A 155 155 0 0 0 264 43" fill="none" stroke="#2e8b57" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="274.9" y="48.499999999999986" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#2e6b45">por aquí pasa la paleta</text>
+<line x1="175" y1="170" x2="291.1" y2="170.0" stroke="#66371e" stroke-width="9"/>
+<rect x="289.8" y="165.9" width="33.8" height="6.8" fill="#e8eef7" stroke="#2f568a" stroke-width="2" />
+<text x="283.0" y="153.8" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#2f568a">paleta</text>
+<rect x="291.1" y="178.1" width="29.7" height="24.3" fill="#fff" stroke="#333" stroke-width="2" />
+<text x="287.05" y="194.3" text-anchor="end" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">pieza</text>
+<rect x="364.0" y="124.1" width="72.1" height="92.6" fill="#26303a" stroke="#111" stroke-width="2" rx="5"/>
+<text x="400.04499999999996" y="164.6" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#fff" font-weight="bold">Arduino</text>
+<text x="400.04499999999996" y="180.8" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#fff" font-weight="bold">y shield</text>
+<text x="447.70000000000005" y="145.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">fuera de la base</text>
+<text x="447.70000000000005" y="161.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">y fuera del recorrido</text>
+<text x="447.70000000000005" y="177.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">de la paleta</text>
+</svg>
+  <p><a href="../content/resources/figura_planta.svg" target="_blank" rel="noopener" title="Ampliar la figura">Ampliar</a></p>
+  <ol>
+    <li>Fijad la base a la mesa con cinta de doble cara.</li>
+    <li>Con el USB desconectado, bajad el antebrazo con la mano y girad el brazo. Marcad en la mesa <strong>por dónde pasa la
+    paleta</strong>: ahí irá la pieza.</li>
+    <li>El sensor de luz está en el shield. Acercad el Arduino a esa marca, de manera que la pieza quede delante del sensor y
+    la paleta <strong>no toque el shield</strong>.</li>
+    <li>Comprobad que los cables de los dos servos llegan sin quedar tirantes cuando el brazo gira.</li>
+    <li>Comprobad que las patillas de abajo del shield <strong>no tocan la parte metálica del conector USB</strong>: si la tocan,
+    hay un cortocircuito y algún pulsador deja de responder. Separad un poco el shield o poned cinta aislante sobre el USB.</li>
+    <li>Fijad el Arduino con cinta de doble cara, con el conector USB hacia fuera para poder enchufarlo.</li>
+  </ol>
+  <p>Con el USB desconectado, conectad los dos servos al shield:</p>
   <svg viewBox="0 0 700 292" role="img" aria-label="Conexión de los servos al shield: cada servo va a un conector de tres pines serigrafiado D7, VCC, GND (base) y D8, VCC, GND (antebrazo); el cable naranja va al pin de señal, el rojo a VCC y el marrón a GND" xmlns="http://www.w3.org/2000/svg">
 <rect x="0" y="0" width="700" height="292" fill="#fdfbf9"/>
 <rect x="390" y="20" width="290" height="236" rx="10" fill="#26303a" stroke="#111" stroke-width="2"/>
@@ -139,13 +169,13 @@
   <strong>Bucle</strong>:</p>
   <ul>
     <li>Servo Pin <strong>7</strong> · Grados <strong>60</strong> · Retardo 700</li>
-    <li>Servo Pin <strong>8</strong> · Grados <strong>60</strong> · Retardo 700</li>
+    <li>Servo Pin <strong>8</strong> · Grados <strong>80</strong> · Retardo 700</li>
     <li>Servo Pin <strong>7</strong> · Grados <strong>120</strong> · Retardo 700</li>
-    <li>Servo Pin <strong>8</strong> · Grados <strong>120</strong> · Retardo 700</li>
+    <li>Servo Pin <strong>8</strong> · Grados <strong>100</strong> · Retardo 700</li>
   </ul>
-  <p><strong>Resultado esperado:</strong> el brazo gira un poco a un lado, el antebrazo sube, el brazo
-  gira al otro lado, el antebrazo baja. Sin ruidos de forcejeo.</p>
-  <p>Usamos 60° y 120° en vez de 0° y 180° a propósito: así, si alguna pieza choca, lo hace suave.</p>
+  <p><strong>Resultado esperado:</strong> el brazo gira un poco a un lado y el antebrazo se mueve un poco; después, los dos hacia
+  el otro. Sin ruidos de forcejeo. Apuntad con qué ángulo sube el antebrazo y con cuál baja: depende de hacia qué lado mira su servo.</p>
+  <p>Usamos ángulos cercanos a 90° en vez de 0° y 180° a propósito: así, si alguna pieza choca, lo hace suave.</p>
 </div>
 
 <div class="bloque bloque-nota">
@@ -158,7 +188,7 @@
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Paso 3 · Vuestro programa, ahora en el brazo</p>
   <ol>
-    <li>Abrid el proyecto <code>brazo movimiento</code> de la sesión 5 y subidlo a la placa.</li>
+    <li>Abrid el proyecto <code>brazo movimiento</code> de la sesión 6. Antes de subirlo, poned la rueda del potenciómetro en el centro: así el antebrazo no da un golpe (si lo movéis con otro mando, dejadlo sin pulsar).</li>
     <li>Moved cada mando <strong>muy despacio</strong> y mirad el brazo: ¿en qué ángulo empieza a rozar o
     a chocar?</li>
     <li>Apuntad los límites reales de cada articulación y dejad <strong>10° de margen</strong> antes de
@@ -173,7 +203,7 @@
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Qué se entrega hoy</p>
-  <p>A la tarea <strong>«Reto: brazo robótico»</strong>, <strong>sin pulsar «Entregar»</strong>:</p>
+  <p>A la tarea <strong>«Reto: brazo robótico»</strong>, <strong>sin pulsar «Enviar tarea»</strong>:</p>
   <ul>
     <li><code>brazo_cableado.jpg</code> — foto de cerca del shield donde se vean los cables en 7 y 8.</li>
     <li><code>brazo_articulado.mp4</code> — vídeo de unos 30 segundos (con el móvil si hoy lo he
@@ -191,15 +221,15 @@
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
-<div id="idevice-1789892178132-7wqb20ekp" class="idevice_node scrambled-list" data-idevice-path="../idevices/scrambled-list/" data-idevice-type="scrambled-list" data-idevice-component-type="json" data-idevice-json-data="{&quot;typeGame&quot;:&quot;ScrambledList&quot;,&quot;instructions&quot;:&quot;&lt;p&gt;Ordena los pasos para montar el brazo sin dañar los servos.&lt;/p&gt;&quot;,&quot;textAfter&quot;:&quot;&quot;,&quot;afterElement&quot;:&quot;&quot;,&quot;options&quot;:[&quot;Desconectar el USB&quot;,&quot;Revisar las piezas impresas y quitar rebabas&quot;,&quot;Meter el servo de la base en su hueco&quot;,&quot;Llevar el servo a 90° antes de encajar la pieza&quot;,&quot;Encajar el brazo en la cruceta del servo&quot;,&quot;Montar el segundo servo y el antebrazo&quot;,&quot;Conectar los cables: naranja al pin, rojo a 5 V y marrón a GND&quot;,&quot;Conectar el USB y hacer la prueba de vida&quot;],&quot;time&quot;:0,&quot;buttonText&quot;:&quot;Comprobar&quot;,&quot;rightText&quot;:&quot;¡Correcto!&quot;,&quot;wrongText&quot;:&quot;Ese no es el orden. Repasa el material y prueba otra vez.&quot;,&quot;isScorm&quot;:0,&quot;textButtonScorm&quot;:&quot;Guardar la puntuación&quot;,&quot;repeatActivity&quot;:true,&quot;weighted&quot;:100,&quot;evaluation&quot;:false,&quot;evaluationID&quot;:&quot;ba045cdc-0c42-4929-9f1a-60ed64d395a5&quot;,&quot;main&quot;:&quot;slidevice-1785313481782-rk7vxek4h&quot;,&quot;msgs&quot;:{&quot;msgScoreScorm&quot;:&quot;La puntuación no se puede guardar porque esta página no forma parte  de un paquete SCORM.&quot;,&quot;msgYouScore&quot;:&quot;Su puntuación&quot;,&quot;msgScore&quot;:&quot;Puntuación&quot;,&quot;msgWeight&quot;:&quot;Peso&quot;,&quot;msgYouLastScore&quot;:&quot;La última puntuación guardada es&quot;,&quot;msgOnlySaveScore&quot;:&quot;¡Solo puede guardar la puntuación una vez!&quot;,&quot;msgOnlySave&quot;:&quot;Solo puede guardar una vez&quot;,&quot;msgOnlySaveAuto&quot;:&quot;Su puntuación se guardará después de cada pregunta. Solo puede jugar una vez.&quot;,&quot;msgSaveAuto&quot;:&quot;Su puntuación se guardará automáticamente después de cada pregunta.&quot;,&quot;msgSeveralScore&quot;:&quot;Puede guardar la puntuación tantas veces como quiera&quot;,&quot;msgPlaySeveralTimes&quot;:&quot;Puede realizar esta actividad cuantas veces quiera&quot;,&quot;msgActityComply&quot;:&quot;Ya ha realizado esta actividad.&quot;,&quot;msgUncompletedActivity&quot;:&quot;Actividad no completada&quot;,&quot;msgSuccessfulActivity&quot;:&quot;Actividad superada. Puntuación: %s&quot;,&quot;msgUnsuccessfulActivity&quot;:&quot;Actividad no superada. Puntuación: %s&quot;,&quot;msgTypeGame&quot;:&quot;Lista desordenada&quot;,&quot;msgStartGame&quot;:&quot;Pulsa aquí para empezar&quot;,&quot;msgSubmit&quot;:&quot;Enviar&quot;,&quot;msgPlayStart&quot;:&quot;Pulsa aquí para jugar&quot;,&quot;msgTime&quot;:&quot;Tiempo por pregunta&quot;,&quot;msgCheck&quot;:&quot;Comprobar&quot;,&quot;msgSaveScore&quot;:&quot;Guardar la puntuación&quot;,&quot;msgTestFailed&quot;:&quot;No has superado la prueba. Inténtalo de nuevo&quot;,&quot;msgRetryAttempts&quot;:&quot;Has cometido %s errores. Te quedan %s intentos. ¿Quieres intentarlo de nuevo?&quot;},&quot;scorerp&quot;:0,&quot;idevice&quot;:&quot;idevice_node&quot;,&quot;showSolutions&quot;:true,&quot;attemptsNumber&quot;:1,&quot;id&quot;:&quot;idevice-1789892178132-7wqb20ekp&quot;}" data-idevice-template="scrambled-list.html">
+<div id="idevice-1789892178132-7wqb20ekp" class="idevice_node scrambled-list" data-idevice-path="../idevices/scrambled-list/" data-idevice-type="scrambled-list" data-idevice-component-type="json" data-idevice-json-data="{&quot;typeGame&quot;:&quot;ScrambledList&quot;,&quot;instructions&quot;:&quot;&lt;p&gt;Ordena los pasos para montar el brazo sin dañar los servos.&lt;/p&gt;&quot;,&quot;textAfter&quot;:&quot;&quot;,&quot;afterElement&quot;:&quot;&quot;,&quot;options&quot;:[&quot;Revisar las piezas impresas y quitar rebabas&quot;,&quot;Llevar los dos servos a 90°&quot;,&quot;Desconectar el USB&quot;,&quot;Meter el servo de la base en su hueco&quot;,&quot;Encajar el brazo con su cruceta y apretar el tornillo del centro&quot;,&quot;Montar el segundo servo y el antebrazo&quot;,&quot;Conectar los cables: naranja al pin, rojo a 5 V y marrón a GND&quot;,&quot;Conectar el USB y hacer la prueba de vida&quot;],&quot;time&quot;:0,&quot;buttonText&quot;:&quot;Comprobar&quot;,&quot;rightText&quot;:&quot;¡Correcto!&quot;,&quot;wrongText&quot;:&quot;Ese no es el orden. Repasa el material y prueba otra vez.&quot;,&quot;isScorm&quot;:0,&quot;textButtonScorm&quot;:&quot;Guardar la puntuación&quot;,&quot;repeatActivity&quot;:true,&quot;weighted&quot;:100,&quot;evaluation&quot;:false,&quot;evaluationID&quot;:&quot;ba045cdc-0c42-4929-9f1a-60ed64d395a5&quot;,&quot;main&quot;:&quot;slidevice-1785313481782-rk7vxek4h&quot;,&quot;msgs&quot;:{&quot;msgScoreScorm&quot;:&quot;La puntuación no se puede guardar porque esta página no forma parte  de un paquete SCORM.&quot;,&quot;msgYouScore&quot;:&quot;Su puntuación&quot;,&quot;msgScore&quot;:&quot;Puntuación&quot;,&quot;msgWeight&quot;:&quot;Peso&quot;,&quot;msgYouLastScore&quot;:&quot;La última puntuación guardada es&quot;,&quot;msgOnlySaveScore&quot;:&quot;¡Solo puede guardar la puntuación una vez!&quot;,&quot;msgOnlySave&quot;:&quot;Solo puede guardar una vez&quot;,&quot;msgOnlySaveAuto&quot;:&quot;Su puntuación se guardará después de cada pregunta. Solo puede jugar una vez.&quot;,&quot;msgSaveAuto&quot;:&quot;Su puntuación se guardará automáticamente después de cada pregunta.&quot;,&quot;msgSeveralScore&quot;:&quot;Puede guardar la puntuación tantas veces como quiera&quot;,&quot;msgPlaySeveralTimes&quot;:&quot;Puede realizar esta actividad cuantas veces quiera&quot;,&quot;msgActityComply&quot;:&quot;Ya ha realizado esta actividad.&quot;,&quot;msgUncompletedActivity&quot;:&quot;Actividad no completada&quot;,&quot;msgSuccessfulActivity&quot;:&quot;Actividad superada. Puntuación: %s&quot;,&quot;msgUnsuccessfulActivity&quot;:&quot;Actividad no superada. Puntuación: %s&quot;,&quot;msgTypeGame&quot;:&quot;Lista desordenada&quot;,&quot;msgStartGame&quot;:&quot;Pulsa aquí para empezar&quot;,&quot;msgSubmit&quot;:&quot;Enviar&quot;,&quot;msgPlayStart&quot;:&quot;Pulsa aquí para jugar&quot;,&quot;msgTime&quot;:&quot;Tiempo por pregunta&quot;,&quot;msgCheck&quot;:&quot;Comprobar&quot;,&quot;msgSaveScore&quot;:&quot;Guardar la puntuación&quot;,&quot;msgTestFailed&quot;:&quot;No has superado la prueba. Inténtalo de nuevo&quot;,&quot;msgRetryAttempts&quot;:&quot;Has cometido %s errores. Te quedan %s intentos. ¿Quieres intentarlo de nuevo?&quot;},&quot;scorerp&quot;:0,&quot;idevice&quot;:&quot;idevice_node&quot;,&quot;showSolutions&quot;:true,&quot;attemptsNumber&quot;:1,&quot;id&quot;:&quot;idevice-1789892178132-7wqb20ekp&quot;}" data-idevice-template="scrambled-list.html">
 <div class="exe-sortableList" id="slidevice-1789892178132-7wqb20ekp" scorm=false>
     <div class="game-evaluation-ids js-hidden" data-id="idevice-1789892178132-7wqb20ekp" data-evaluationb="false" data-evaluationid="ba045cdc-0c42-4929-9f1a-60ed64d395a5"></div>
     <div class="exe-sortableList-instructions"><p>Ordena los pasos para montar el brazo sin dañar los servos.</p></div>
-    <ul class="exe-sortableList-list"><li data-orig-index="0">Desconectar el USB</li>
-<li data-orig-index="1">Revisar las piezas impresas y quitar rebabas</li>
-<li data-orig-index="2">Meter el servo de la base en su hueco</li>
-<li data-orig-index="3">Llevar el servo a 90° antes de encajar la pieza</li>
-<li data-orig-index="4">Encajar el brazo en la cruceta del servo</li>
+    <ul class="exe-sortableList-list"><li data-orig-index="0">Revisar las piezas impresas y quitar rebabas</li>
+<li data-orig-index="1">Llevar los dos servos a 90°</li>
+<li data-orig-index="2">Desconectar el USB</li>
+<li data-orig-index="3">Meter el servo de la base en su hueco</li>
+<li data-orig-index="4">Encajar el brazo con su cruceta y apretar el tornillo del centro</li>
 <li data-orig-index="5">Montar el segundo servo y el antebrazo</li>
 <li data-orig-index="6">Conectar los cables: naranja al pin, rojo a 5 V y marrón a GND</li>
 <li data-orig-index="7">Conectar el USB y hacer la prueba de vida</li></ul>
@@ -215,8 +245,8 @@
 </div>
 </article>
 </div></main><div class="nav-buttons">
-<a href="../html/s7-montaje-mecanico.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
-<a href="../html/s9-prueba-y-error-i.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+<a href="../html/s8-montaje-mecanico.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/s10-prueba-y-error-i.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
 </div>
 <footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class=""> <p> <span class="license-label">Licencia: </span><span class="license">creative commons: attribution - share alike</span></p>
 </div>

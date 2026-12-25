@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-20261225BRAZOPAGE15">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<title>S4 · Brazo y antebrazo | Misión ingeniería: construye tu brazo robótico</title>
+<link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
+<meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
+<script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
+<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#20261225BRAZOPAGE15" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a href="../index.html" class="main-node no-ch">Inicio</a>
+</li>
+<li> <a href="../html/s1-robotica-industrial.html" class="no-ch">S1 · Robótica industrial</a>
+</li>
+<li> <a href="../html/s2-refresco-servos-y-3d.html" class="no-ch">S2 · Refresco: servos y 3D</a>
+</li>
+<li> <a href="../html/s3-diseno-3d.html" class="no-ch">S3 · Diseño 3D</a>
+</li>
+<li class="active"> <a href="../html/s4-brazo-y-antebrazo.html" class="active no-ch">S4 · Brazo y antebrazo</a>
+</li>
+<li> <a href="../html/s5-cierre-y-stl.html" class="no-ch">S5 · Cierre y STL</a>
+</li>
+<li> <a href="../html/s6-movimiento-en-banco.html" class="no-ch">S6 · Movimiento en banco</a>
+</li>
+<li> <a href="../html/s7-calibracion-del-sensor.html" class="no-ch">S7 · Calibración del sensor</a>
+</li>
+<li> <a href="../html/s8-montaje-mecanico.html" class="no-ch">S8 · Montaje mecánico</a>
+</li>
+<li> <a href="../html/s9-montaje-electronico.html" class="no-ch">S9 · Montaje electrónico</a>
+</li>
+<li> <a href="../html/s10-prueba-y-error-i.html" class="no-ch">S10 · Prueba y error I</a>
+</li>
+<li> <a href="../html/s11-ciclo-de-clasificacion.html" class="no-ch">S11 · Ciclo de clasificación</a>
+</li>
+<li> <a href="../html/s12-prueba-y-error-ii.html" class="no-ch">S12 · Prueba y error II</a>
+</li>
+<li> <a href="../html/s13-el-agv-de-la-celula.html" class="no-ch">S13 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s14-demo-y-portfolio.html" class="no-ch">S14 · Demo y portfolio</a>
+</li>
+<li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
+</li>
+</ul>
+</nav><main id="20261225BRAZOPAGE15" class="page"> 
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">5</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">16</strong></span></p>
+
+<div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
+<div class="page-header"><h1 class="page-title">S4 · Brazo y antebrazo</h1></div>
+</header><div id="page-content-20261225BRAZOPAGE15" class="page-content">
+<article id="20261225BRAZOBLK015" class="box no-header">
+<header class="box-head no-icon">
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="20261225BRAZOIDEV015" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;20261225BRAZOIDEV015&quot;}">
+<style>.exe-content{--chrome:#8a4b2a;--chrome-osc:#66371e;--chrome-tinte:#f3ebe5;--chrome-linea:#e2d0c4;}</style><div class="bloque bloque-teoria">
+  <p class="bloque-titulo">Del papel a TinkerCAD</p>
+  <p>Hoy modeláis la <strong>columna</strong>, el <strong>antebrazo</strong> y la <strong>paleta</strong> con las medidas que elegisteis
+  en la sesión 3. No partís de cero: las dos piezas que sujetan los servos ya están hechas y solo tenéis que unirlas a las vuestras.</p>
+</div>
+
+<div class="bloque bloque-teoria">
+  <p class="bloque-titulo">Las dos piezas que os doy</p>
+  <table class="tabla-datos">
+    <thead><tr><th>Enganche</th><th>Soporte del servo</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><img src="../content/resources/pieza_enganche.png" alt="El enganche visto desde abajo: una placa con un rebaje alargado, un agujero en el centro y dos ranuras" width="340"><br><a href="../content/resources/pieza_enganche.png" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></td>
+        <td><img src="../content/resources/pieza_soporte.png" alt="El soporte del servo: una placa de pie con una ventana rectangular y dos agujeros pequeños a los lados" width="340"><br><a href="../content/resources/pieza_soporte.png" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></td>
+      </tr>
+      <tr>
+        <td>Visto desde abajo. En el rebaje encaja la <strong>cruceta</strong>, la pieza blanca que se pone en el eje del servo. Usaréis
+        <strong>dos</strong>: uno debajo del brazo y otro en el antebrazo.</td>
+        <td>En la ventana entra el <strong>segundo servo</strong>, con el eje hacia un lado. Usaréis <strong>uno</strong>, arriba del
+        brazo.</td>
+      </tr>
+      <tr>
+        <td><a href="../content/resources/enganche.stl" download="enganche.stl">Descargar enganche.stl</a></td>
+        <td><a href="../content/resources/soporte_servo.stl" download="soporte_servo.stl">Descargar soporte_servo.stl</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>¿Por qué el enganche tiene un rebaje alargado y no un simple agujero? Porque un agujero redondo <strong>patina</strong>: el servo
+  gira por dentro y la pieza se queda quieta.</p>
+  <svg viewBox="0 0 700 236" role="img" aria-label="A la izquierda, una pieza con un agujero redondo, que patina; a la derecha, una pieza sujeta por los dos brazos de la cruceta, que gira con el servo" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="700" height="236" fill="#fdfbf9"/>
+<line x1="350" y1="20" x2="350" y2="230" stroke="#ccc" stroke-width="1"/>
+<text x="175" y="28" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#a33" font-weight="bold">Patina</text>
+<rect x="95" y="70" width="160" height="100" rx="6" fill="#e9c9b2" stroke="#66371e" stroke-width="2"/>
+<circle cx="175" cy="120" r="16" fill="#fdfbf9" stroke="#66371e" stroke-width="2"/>
+<circle cx="175" cy="120" r="13" fill="#fff" stroke="#333" stroke-width="2"/>
+<circle cx="175" cy="120" r="4" fill="#333"/>
+<text x="175" y="200" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">Un agujero redondo: el centro de la</text>
+<text x="175" y="217" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">cruceta da vueltas y la pieza no gira.</text>
+<text x="525" y="28" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#2e6b45" font-weight="bold">Gira con el servo</text>
+<rect x="435" y="70" width="180" height="100" rx="6" fill="#e9c9b2" stroke="#66371e" stroke-width="2"/>
+<rect x="461" y="112" width="128" height="16" rx="8" fill="#fff" stroke="#333" stroke-width="2"/>
+<circle cx="525" cy="120" r="14.0" fill="#fff" stroke="#333" stroke-width="2"/>
+<circle cx="525" cy="120" r="4.4" fill="#333"/>
+<circle cx="480" cy="120" r="4.5" fill="#2e8b57"/><circle cx="570" cy="120" r="4.5" fill="#2e8b57"/>
+<text x="525" y="200" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">La pieza queda sujeta por los dos</text>
+<text x="525" y="217" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">brazos de la cruceta (puntos verdes).</text>
+</svg>
+  <p><a href="../content/resources/figura_patina.svg" target="_blank" rel="noopener" title="Ampliar la figura">Ampliar</a></p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Tarea 1 · El brazo</p>
+  <p>El brazo es <strong>enganche + columna + soporte</strong>, todo en una pieza. Así se unen; en verde, lo que os doy, y en marrón, lo
+  vuestro. El alto y la forma de la columna los ponéis vosotros:</p>
+  <p><img src="../content/resources/union_brazo.png" alt="El enganche abajo, una columna de pie en su borde y el soporte del servo encima" width="460"><br><a href="../content/resources/union_brazo.png" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></p>
+  <ol>
+    <li>Cread un diseño nuevo llamado <code>brazo_alto</code>. Pulsad <strong>Importar</strong> y traed <code>enganche.stl</code> y
+    <code>soporte_servo.stl</code>. No les cambiéis el tamaño.</li>
+    <li>Dejad el enganche apoyado en el plano, con el rebaje hacia abajo.</li>
+    <li>Haced la <strong>columna</strong>: un cubo de 6 mm de grueso, de 20 a 44 mm de ancho y del alto que elegisteis.</li>
+    <li>Poned la columna de pie en un <strong>borde</strong> del enganche, como en el dibujo, <strong>a ras por fuera</strong>, y el soporte
+    encima, también a ras. Que cada pieza se meta 1 mm en la otra: así quedan pegadas.</li>
+    <li>Miradlo <strong>desde arriba</strong>: el agujero del centro del enganche tiene que verse entero.</li>
+    <li>Cambiadle la forma si queréis (refuerzos, curvas, huecos) y pulsad <strong>Agrupar</strong>.</li>
+  </ol>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Tarea 2 · El antebrazo y la paleta</p>
+  <p>El antebrazo es <strong>enganche + barra</strong>. La paleta (en azul) va aparte, con tornillos:</p>
+  <p><img src="../content/resources/union_antebrazo.png" alt="El enganche con una barra unida a su lado corto; la barra tiene cuatro agujeros en fila en la punta y encima va la paleta, con dos agujeros" width="560"><br><a href="../content/resources/union_antebrazo.png" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></p>
+  <ol>
+    <li>En otro diseño, <code>brazo_antebrazo</code>, importad otro <code>enganche.stl</code> y dejadlo igual, con el rebaje hacia abajo.</li>
+    <li>Haced la <strong>barra</strong>: un cubo de 6 mm de grueso y unos 18 mm de ancho. Unidla a uno de los lados <strong>cortos</strong> del
+    enganche, metida solo 5 mm para no tapar el rebaje.</li>
+    <li>En la punta de la barra haced <strong>cuatro agujeros</strong> de 3,2 mm en fila, separados 10 mm. Agrupad.</li>
+    <li>Haced la <strong>paleta</strong>, por ejemplo de 40 × 25 × 4 mm, con <strong>dos agujeros</strong> de 3,2 mm, también separados 10 mm.</li>
+    <li>Poned la paleta sobre los dos agujeros del medio de la barra y medid desde el centro del enganche hasta la punta: entre 12 y
+    16 cm. Después, apartadla y apoyadla en el plano.</li>
+  </ol>
+  <p>¿Para qué tantos agujeros? Para poder <strong>corregir</strong>: si el brazo os queda corto o largo, cambiáis la paleta de agujero y
+  no hace falta imprimir otra vez.</p>
+</div>
+
+<div class="bloque bloque-nota">
+  <p class="bloque-titulo">Que no se parta</p>
+  <p>Haced vuestras piezas de <strong>4 mm de grueso o más</strong>. Las paredes más finas se rompen al montar.</p>
+</div>
+
+<div class="bloque bloque-actividad">
+  <p class="bloque-titulo">Antes de salir</p>
+  <p>TinkerCAD guarda solo, pero comprobad que están vuestros tres diseños: <code>brazo_base</code>, <code>brazo_alto</code> y
+  <code>brazo_antebrazo</code>. En la sesión 5 los revisáis con una lista y preparáis la impresión.</p>
+</div>
+
+<div class="bloque bloque-nota">
+  <p class="bloque-titulo">Si acabas antes</p>
+  <p>¿Se puede quitar peso al antebrazo sin que se parta? Probad con un hueco en el centro de la barra. Cuanto menos pese, menos
+  esfuerzo hará el servo.</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a href="../html/s3-diseno-3d.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/s5-cierre-y-stl.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class=""> <p> <span class="license-label">Licencia: </span><span class="license">creative commons: attribution - share alike</span></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>

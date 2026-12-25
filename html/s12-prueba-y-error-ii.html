@@ -5,7 +5,7 @@
 <meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="exe-pass-score" content="5">
-<title>S11 · Prueba y error II | Misión ingeniería: construye tu brazo robótico</title>
+<title>S12 · Prueba y error II | Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
 <script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
@@ -24,34 +24,36 @@
 </li>
 <li> <a href="../html/s3-diseno-3d.html" class="no-ch">S3 · Diseño 3D</a>
 </li>
-<li> <a href="../html/s4-cierre-y-stl.html" class="no-ch">S4 · Cierre y STL</a>
+<li> <a href="../html/s4-brazo-y-antebrazo.html" class="no-ch">S4 · Brazo y antebrazo</a>
 </li>
-<li> <a href="../html/s5-movimiento-en-banco.html" class="no-ch">S5 · Movimiento en banco</a>
+<li> <a href="../html/s5-cierre-y-stl.html" class="no-ch">S5 · Cierre y STL</a>
 </li>
-<li> <a href="../html/s6-calibracion-del-sensor.html" class="no-ch">S6 · Calibración del sensor</a>
+<li> <a href="../html/s6-movimiento-en-banco.html" class="no-ch">S6 · Movimiento en banco</a>
 </li>
-<li> <a href="../html/s7-montaje-mecanico.html" class="no-ch">S7 · Montaje mecánico</a>
+<li> <a href="../html/s7-calibracion-del-sensor.html" class="no-ch">S7 · Calibración del sensor</a>
 </li>
-<li> <a href="../html/s8-montaje-electronico.html" class="no-ch">S8 · Montaje electrónico</a>
+<li> <a href="../html/s8-montaje-mecanico.html" class="no-ch">S8 · Montaje mecánico</a>
 </li>
-<li> <a href="../html/s9-prueba-y-error-i.html" class="no-ch">S9 · Prueba y error I</a>
+<li> <a href="../html/s9-montaje-electronico.html" class="no-ch">S9 · Montaje electrónico</a>
 </li>
-<li> <a href="../html/s10-ciclo-de-clasificacion.html" class="no-ch">S10 · Ciclo de clasificación</a>
+<li> <a href="../html/s10-prueba-y-error-i.html" class="no-ch">S10 · Prueba y error I</a>
 </li>
-<li class="active"> <a href="../html/s11-prueba-y-error-ii.html" class="active no-ch">S11 · Prueba y error II</a>
+<li> <a href="../html/s11-ciclo-de-clasificacion.html" class="no-ch">S11 · Ciclo de clasificación</a>
 </li>
-<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+<li class="active"> <a href="../html/s12-prueba-y-error-ii.html" class="active no-ch">S12 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
+<li> <a href="../html/s13-el-agv-de-la-celula.html" class="no-ch">S13 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s14-demo-y-portfolio.html" class="no-ch">S14 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE13" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">12</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">13</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">16</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
-<div class="page-header"><h1 class="page-title">S11 · Prueba y error II</h1></div>
+<div class="page-header"><h1 class="page-title">S12 · Prueba y error II</h1></div>
 </header><div id="page-content-20260729BRAZOPAGE13" class="page-content">
 <article id="20260729BRAZOBLK013" class="box no-header">
 <header class="box-head no-icon">
@@ -73,7 +75,7 @@
     <li>Preparad <strong>diez piezas</strong>, mezclando claras y oscuras sin ningún orden.</li>
     <li>Marcad con cinta en la mesa el sitio exacto donde se coloca la pieza, para ponerlas siempre igual.</li>
     <li>Pasad las diez, una tras otra, y apuntad cuántas ha clasificado bien.</li>
-    <li>Si ha fallado alguna, buscad la causa con el método de la sesión 9, cambiad <strong>una sola
+    <li>Si ha fallado alguna, buscad la causa con el método de la sesión 10, cambiad <strong>una sola
     cosa</strong> y repetid la serie completa.</li>
   </ol>
   <p><strong>El objetivo:</strong> una serie de diez sin ningún fallo.</p>
@@ -84,7 +86,7 @@
   <table class="tabla-datos">
     <thead><tr><th>Lo que pasa</th><th>Qué ajustar</th></tr></thead>
     <tbody>
-      <tr><td>Falla sobre todo con las piezas de un color</td><td><strong>recalibrad</strong> el umbral con la luz que hay hoy en el aula, como en la sesión 6</td></tr>
+      <tr><td>Falla sobre todo con las piezas de un color</td><td><strong>recalibrad</strong> el umbral con la luz que hay hoy en el aula, como en la sesión 7</td></tr>
       <tr><td>Empuja la pieza antes de que la base haya llegado</td><td>subid el <strong>retardo</strong> del bloque Servo de la base</td></tr>
       <tr><td>Hace el ciclo dos veces con una sola pulsación</td><td>añadid un <code>Esperar</code> al final del ciclo</td></tr>
       <tr><td>La paleta no toca la pieza, o la tira fuera de la bandeja</td><td>ajustad los <strong>ángulos</strong> del antebrazo y de la base</td></tr>
@@ -115,30 +117,30 @@
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Qué se entrega hoy</p>
   <p>A la tarea <strong>«Reto: brazo robótico»</strong>. <strong>Hoy sí: cuando lo tengáis todo subido,
-  pulsad «Entregar»</strong>. Esta tarea se cierra hoy.</p>
+  pulsad «Enviar tarea»</strong>. Esta tarea se cierra hoy.</p>
   <ul>
     <li><code>brazo_ciclo.mp4</code> — el vídeo del ciclo.</li>
-    <li><code>brazo_ciclo_bloques.png</code> — si habéis cambiado el programa desde la sesión 10, quitad
+    <li><code>brazo_ciclo_bloques.png</code> — si habéis cambiado el programa desde la sesión 11, quitad
     la captura antigua y subid la nueva con el mismo nombre.</li>
   </ul>
   <p>Antes de entregar, comprobad que están todos:</p>
   <ul>
     <li><code>brazo_servo.png</code> y <code>brazo_boceto.jpg</code> (sesión 2)</li>
-    <li><code>brazo_movimiento_bloques.png</code> y <code>brazo_movimiento.mp4</code> (sesión 5)</li>
-    <li><code>brazo_umbral.txt</code> (sesión 6)</li>
-    <li><code>brazo_montaje.jpg</code> (sesión 7)</li>
-    <li><code>brazo_cableado.jpg</code> y <code>brazo_articulado.mp4</code> (sesión 8)</li>
-    <li><code>brazo_ciclo_diagrama.jpg</code> y <code>brazo_ciclo_bloques.png</code> (sesión 10)</li>
-    <li><code>brazo_ciclo.mp4</code> (sesión 11)</li>
+    <li><code>brazo_movimiento_bloques.png</code> y <code>brazo_movimiento.mp4</code> (sesión 6)</li>
+    <li><code>brazo_umbral.txt</code> (sesión 7)</li>
+    <li><code>brazo_montaje.jpg</code> (sesión 8)</li>
+    <li><code>brazo_cableado.jpg</code> y <code>brazo_articulado.mp4</code> (sesión 9)</li>
+    <li><code>brazo_ciclo_diagrama.jpg</code> y <code>brazo_ciclo_bloques.png</code> (sesión 11)</li>
+    <li><code>brazo_ciclo.mp4</code> (sesión 12)</li>
   </ul>
-  <p>El portfolio <strong>no</strong> se entrega hoy: sigue abierto hasta la sesión 13.</p>
+  <p>El portfolio <strong>no</strong> se entrega hoy: sigue abierto hasta la sesión 14.</p>
 </div>
 </div>
 </div>
 </article>
 </div></main><div class="nav-buttons">
-<a href="../html/s10-ciclo-de-clasificacion.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
-<a href="../html/s12-el-agv-de-la-celula.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+<a href="../html/s11-ciclo-de-clasificacion.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/s13-el-agv-de-la-celula.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
 </div>
 <footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class=""> <p> <span class="license-label">Licencia: </span><span class="license">creative commons: attribution - share alike</span></p>
 </div>

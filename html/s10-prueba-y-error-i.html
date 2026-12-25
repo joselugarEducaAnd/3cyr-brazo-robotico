@@ -5,7 +5,7 @@
 <meta name="generator" content="eXeLearning v4.0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="exe-pass-score" content="5">
-<title>S9 · Prueba y error I | Misión ingeniería: construye tu brazo robótico</title>
+<title>S10 · Prueba y error I | Misión ingeniería: construye tu brazo robótico</title>
 <link rel="icon" type="image/x-icon" href="../libs/favicon.ico">
 <meta name="description" content="Unidad de robótica industrial para 3.º de ESO (Computación y Robótica). Grados de libertad, articulaciones y configuraciones morfológicas, y construcción de un brazo robótico articulado de 2 GDL con Arduino, servomotores y diseño 3D.">
 <script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
@@ -24,34 +24,36 @@
 </li>
 <li> <a href="../html/s3-diseno-3d.html" class="no-ch">S3 · Diseño 3D</a>
 </li>
-<li> <a href="../html/s4-cierre-y-stl.html" class="no-ch">S4 · Cierre y STL</a>
+<li> <a href="../html/s4-brazo-y-antebrazo.html" class="no-ch">S4 · Brazo y antebrazo</a>
 </li>
-<li> <a href="../html/s5-movimiento-en-banco.html" class="no-ch">S5 · Movimiento en banco</a>
+<li> <a href="../html/s5-cierre-y-stl.html" class="no-ch">S5 · Cierre y STL</a>
 </li>
-<li> <a href="../html/s6-calibracion-del-sensor.html" class="no-ch">S6 · Calibración del sensor</a>
+<li> <a href="../html/s6-movimiento-en-banco.html" class="no-ch">S6 · Movimiento en banco</a>
 </li>
-<li> <a href="../html/s7-montaje-mecanico.html" class="no-ch">S7 · Montaje mecánico</a>
+<li> <a href="../html/s7-calibracion-del-sensor.html" class="no-ch">S7 · Calibración del sensor</a>
 </li>
-<li> <a href="../html/s8-montaje-electronico.html" class="no-ch">S8 · Montaje electrónico</a>
+<li> <a href="../html/s8-montaje-mecanico.html" class="no-ch">S8 · Montaje mecánico</a>
 </li>
-<li class="active"> <a href="../html/s9-prueba-y-error-i.html" class="active no-ch">S9 · Prueba y error I</a>
+<li> <a href="../html/s9-montaje-electronico.html" class="no-ch">S9 · Montaje electrónico</a>
 </li>
-<li> <a href="../html/s10-ciclo-de-clasificacion.html" class="no-ch">S10 · Ciclo de clasificación</a>
+<li class="active"> <a href="../html/s10-prueba-y-error-i.html" class="active no-ch">S10 · Prueba y error I</a>
 </li>
-<li> <a href="../html/s11-prueba-y-error-ii.html" class="no-ch">S11 · Prueba y error II</a>
+<li> <a href="../html/s11-ciclo-de-clasificacion.html" class="no-ch">S11 · Ciclo de clasificación</a>
 </li>
-<li> <a href="../html/s12-el-agv-de-la-celula.html" class="no-ch">S12 · El AGV de la célula</a>
+<li> <a href="../html/s12-prueba-y-error-ii.html" class="no-ch">S12 · Prueba y error II</a>
 </li>
-<li> <a href="../html/s13-demo-y-portfolio.html" class="no-ch">S13 · Demo y portfolio</a>
+<li> <a href="../html/s13-el-agv-de-la-celula.html" class="no-ch">S13 · El AGV de la célula</a>
+</li>
+<li> <a href="../html/s14-demo-y-portfolio.html" class="no-ch">S14 · Demo y portfolio</a>
 </li>
 <li> <a href="../html/chuleta.html" class="no-ch">Chuleta</a>
 </li>
 </ul>
 </nav><main id="20260729BRAZOPAGE12" class="page"> 
-<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">10</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">15</strong></span></p>
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">11</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">16</strong></span></p>
 
 <div class="package-header"><p class="package-title">Misión ingeniería: construye tu brazo robótico</p></div>
-<div class="page-header"><h1 class="page-title">S9 · Prueba y error I</h1></div>
+<div class="page-header"><h1 class="page-title">S10 · Prueba y error I</h1></div>
 </header><div id="page-content-20260729BRAZOPAGE12" class="page-content">
 <article id="20260729BRAZOBLK012" class="box no-header">
 <header class="box-head no-icon">
@@ -92,10 +94,11 @@
   <table class="tabla-datos">
     <thead><tr><th>Lo que pasa</th><th>Qué probar</th></tr></thead>
     <tbody>
-      <tr><td>El antebrazo baila en la cruceta</td><td>apretar el tornillo de la cruceta; si el agujero quedó grande, una tira de cinta; si no basta, reimprimir el antebrazo con el agujero más justo</td></tr>
+      <tr><td>El antebrazo (o el brazo) baila en la cruceta</td><td>apretar el tornillo del centro; si la cruceta se mueve dentro del rebaje, una tira de cinta de doble cara</td></tr>
+      <tr><td>El servo gira, pero la pieza no (patina)</td><td>la cruceta no está sujeta por sus dos brazos: comprobar que la cruceta está metida en el rebaje y poner los dos tornillos pequeños</td></tr>
       <tr><td>El servo se mueve dentro de su hueco</td><td>cinta de doble cara o una cuña; si el hueco es demasiado grande, reimprimir la pieza</td></tr>
-      <tr><td>La base tiembla o vuelca al girar</td><td>sujetarla a la mesa, añadirle peso o hacerla más ancha</td></tr>
-      <tr><td>La paleta no llega a la pieza, o roza la mesa</td><td>ajustar el ángulo del antebrazo; si no basta, alargar o acortar el antebrazo</td></tr>
+      <tr><td>La base tiembla o vuelca al girar</td><td>sujetarla mejor a la mesa o añadirle peso</td></tr>
+      <tr><td>La paleta no llega a la pieza, o roza la mesa</td><td>ajustar el ángulo del antebrazo; si no basta, cambiar la paleta de agujero o acercar la pieza</td></tr>
       <tr><td>Los cables se enganchan al girar</td><td>recogerlos con una brida dejando una curva de holgura</td></tr>
       <tr><td>Una pieza se ha partido</td><td>reimprimirla más gruesa (nunca por debajo de 4 mm)</td></tr>
     </tbody>
@@ -106,12 +109,12 @@
   <p class="bloque-titulo">Si hay que reimprimir una pieza</p>
   <ol>
     <li>Abrid vuestro diseño en TinkerCAD y corregid <strong>solo esa pieza</strong>.</li>
-    <li>Pasadle el checklist de la sesión 4.</li>
+    <li>Pasadle el checklist de la sesión 5.</li>
     <li>Exportadla <strong>sola</strong> en formato .STL.</li>
-    <li>Laminadla en <strong>Bambu Studio</strong> como en la sesión 4 (orientada sin partes en el aire)
+    <li>Laminadla en <strong>Bambu Studio</strong> como en la sesión 5 (orientada sin partes en el aire)
     y exportadla con el nombre <code>brazo_reimpresion.gcode.3mf</code> (si son varias piezas, todas en
     el mismo archivo).</li>
-    <li>Subidlo a la tarea <strong>«Reto: brazo robótico»</strong>, sin pulsar «Entregar», y avisadme en
+    <li>Subidlo a la tarea <strong>«Reto: brazo robótico»</strong>, sin pulsar «Enviar tarea», y avisadme en
     clase: la lanzo yo en una de las impresoras.</li>
   </ol>
   <p>Una pieza suelta tarda mucho menos que el juego entero. Mientras se imprime, seguid con lo que no
@@ -128,10 +131,10 @@
       <tr><td>El antebrazo bailaba en la cruceta</td><td>apretamos el tornillo y pusimos una tira de cinta</td><td>ya no baila</td></tr>
     </tbody>
   </table>
-  <p>El portfolio está en la tarea <strong>«Portfolio y exposición»</strong> de Google Classroom. Id
-  rellenándolo, pero <strong>no pulséis «Entregar»</strong> hasta la sesión 13.</p>
-  <p>Pasad también a la sección 6, «Programa», el reparto de mandos y los límites que decidisteis en la
-  sesión 5.</p>
+  <p>El portfolio está en la tarea <strong>«Portfolio y exposición»</strong> de Moodle: una
+  persona del equipo pulsa el botón de la plantilla, crea la copia y la comparte con las demás. Id rellenándolo, pero <strong>no pulséis «Enviar tarea»</strong> hasta la sesión 14.</p>
+  <p>Pasad también a la sección 6, «Programa», qué mando mueve cada servo (lo decidisteis en la sesión 6) y los límites que
+  medisteis en el brazo en la sesión 9.</p>
   <p><strong>Mínimo para dar la sesión por buena:</strong> el brazo hace el recorrido completo de sus dos
   articulaciones sin chocar, sin que nada baile y sin que ningún cable tire.</p>
 </div>
@@ -145,8 +148,8 @@
 </div>
 </article>
 </div></main><div class="nav-buttons">
-<a href="../html/s8-montaje-electronico.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
-<a href="../html/s10-ciclo-de-clasificacion.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+<a href="../html/s9-montaje-electronico.html" title="Anterior" class="nav-button nav-button-left"><span>Anterior</span></a>
+<a href="../html/s11-ciclo-de-clasificacion.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
 </div>
 <footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class=""> <p> <span class="license-label">Licencia: </span><span class="license">creative commons: attribution - share alike</span></p>
 </div>
