@@ -82,6 +82,14 @@
   </ul>
 </div>
 
+<div class="bloque bloque-teoria">
+  <p class="bloque-titulo">El montaje, paso a paso</p>
+  <p>Aquí veis un brazo de ejemplo que se monta en el mismo orden que vais a seguir. Haced un paso con vuestras piezas, comprobadlo y pulsad
+  <strong>Siguiente</strong>. Podéis girar el dibujo para verlo por detrás. En vuestra mesa tenéis los mismos pasos en una hoja, y debajo están
+  explicados con más detalle.</p>
+  <iframe class="sda07-montaje" src="../content/resources/montaje_brazo.html" title="Montaje del brazo robótico paso a paso, en 3D" width="100%" height="760" loading="lazy" style="display:block;width:100%;border:1px solid #e2d0c4;border-radius:12px;background:#fff"></iframe>
+</div><script>(function(){function ajusta(){var f=document.querySelector("iframe.sda07-montaje");if(!f||!f.getBoundingClientRect().width)return;try{var d=f.contentDocument;if(!d||d.readyState!=="complete"||!d.getElementById("pasos"))return;var h=Math.ceil(d.documentElement.getBoundingClientRect().height)+6,w=f.clientWidth;if(h<300||(f._ancho===w&&h<=f.clientHeight))return;f._ancho=w;if(Math.abs(h-f.clientHeight)>4)f.style.height=h+"px";}catch(e){}}window.addEventListener("load",function(){ajusta();setTimeout(ajusta,400);});window.addEventListener("resize",function(){setTimeout(ajusta,200);});setInterval(ajusta,500);})();</script>
+
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Paso 1 · Revisar las piezas</p>
   <ol>
@@ -89,6 +97,8 @@
     <li>Probad a meter un servo en su hueco de la base y otro en el soporte del brazo. ¿Entran? Si van muy justos, lijad suavemente.
     <strong>No los metáis a la fuerza</strong>: rompéis la pieza.</li>
     <li>Comprobad que las dos crucetas de dos brazos encajan en los rebajes: una en el enganche del brazo y otra en el del antebrazo.</li>
+    <li>Separad los tornillos en grupos: los <strong>largos</strong> del servo (para las orejas), los <strong>cortos</strong> del servo (para el
+    centro), los de <strong>2 mm</strong> (para las crucetas) y los <strong>M3</strong> (para la paleta).</li>
   </ol>
   <p>Si algo no encaja de ninguna manera, apuntadlo y avisad: más adelante hay una sesión pensada para ajustar y,
   si hace falta, reimprimir piezas sueltas.</p>
@@ -99,8 +109,8 @@
   <p><strong>Hacedlo antes de montar nada.</strong> Si montáis el brazo con el servo girado hacia un lado, luego solo podrá
   moverse hacia el otro.</p>
   <ol>
-    <li>Con el USB desconectado, conectad un servo al <strong>pin 7</strong>.</li>
-    <li>Abrid el proyecto <code>brazo servo</code> de la sesión 2 y dejad en <strong>Bucle</strong> un solo bloque:
+    <li>Con el USB desconectado, conectad un servo: <strong>cable naranja al pin 7, rojo a 5V y marrón a GND</strong>.</li>
+    <li>Conectad el USB. Cread un proyecto UNO llamado <code>brazo centrar</code> y poned en <strong>Bucle</strong> un solo bloque:
     <code>Servo Pin 7 · Grados 90 · Retardo 500</code>. Subid el programa.</li>
     <li>Cuando el servo se quede quieto, desconectad el USB y después el servo.</li>
     <li>Repetid lo mismo con el otro servo.</li>
@@ -113,12 +123,12 @@
   <ol>
     <li><strong>Servo de la base</strong> (será el GDL 1): pasad primero el cable por el hueco y sacadlo por la muesca.
     Después meted el servo, con el <strong>eje mirando hacia arriba</strong>, hasta que apoye en sus orejas.</li>
-    <li>Atornillad las orejas con los tornillos pequeños del servo. Si no agarran, usad cinta de doble cara fuerte.</li>
-    <li>Meted una <strong>cruceta</strong> en el rebaje del <strong>brazo</strong> y sujetadla con dos tornillos pequeños, por las
-    ranuras. Si no agarran, poned cinta de doble cara dentro del rebaje.</li>
-    <li>Encajad el brazo con su cruceta en el eje del servo, <strong>mirando al frente</strong>: esa será su posición
-    de 90°.</li>
-    <li>Apretad <strong>ahora</strong> el tornillo del centro, por el agujero del enganche. No lo dejéis para luego: el
+    <li>Atornillad las orejas con dos tornillos largos del servo. Si no agarran, usad cinta de doble cara fuerte.</li>
+    <li>Meted una <strong>cruceta</strong> en el rebaje del <strong>brazo</strong>, por debajo. Por arriba, meted dos tornillos de
+    2 mm por las ranuras. Si no agarran, poned cinta de doble cara dentro del rebaje.</li>
+    <li>Dejad la muesca de la base a vuestra <strong>izquierda</strong>. Encajad la cruceta en el eje del servo, con la columna
+    <strong>en vuestro lado</strong>; el agujero del centro queda detrás. Así el antebrazo saldrá hacia la derecha, donde irá la pieza. Esa será su posición de 90°.</li>
+    <li>Apretad <strong>ahora</strong> el tornillo del centro, por el agujero del enganche: es uno corto del servo. No lo dejéis para luego: el
     segundo servo lo tapa.</li>
   </ol>
 </div>
@@ -127,10 +137,10 @@
   <p class="bloque-titulo">Paso 4 · El antebrazo y la paleta</p>
   <ol>
     <li><strong>Servo del antebrazo</strong> (GDL 2): metedlo <strong>desde fuera</strong> en la ventana del soporte, con el
-    <strong>eje mirando hacia fuera</strong>, y atornillad sus orejas (o pegadlas con cinta de doble cara).</li>
-    <li>Sujetad la otra cruceta al <strong>antebrazo</strong>, igual que la primera.</li>
-    <li>Encajad el antebrazo en el eje, <strong>en horizontal</strong>: esa será su posición de 90°. Apretad el tornillo del
-    centro.</li>
+    <strong>eje mirando hacia fuera</strong>, y atornillad sus orejas con los otros dos tornillos largos (o pegadlas con cinta de doble cara).</li>
+    <li>Sujetad la otra cruceta al <strong>antebrazo</strong>, igual que la primera: en el rebaje, y con dos tornillos de 2 mm por la otra cara.</li>
+    <li>Encajad el antebrazo en el eje, <strong>en horizontal y hacia la derecha</strong>, al lado contrario de la muesca: esa será su posición de 90°. Apretad el tornillo del
+    centro: el otro corto.</li>
     <li>Poned la <strong>paleta</strong> en la punta con dos tornillos M3 y sus tuercas, en los agujeros del medio. Va de canto:
     su cara ancha es la que empujará la pieza hacia un lado.</li>
   </ol>
@@ -141,7 +151,7 @@
   <ol>
     <li>Con el USB desconectado, girad cada articulación con la mano, <em>muy despacio</em>.</li>
     <li>¿Choca con algo? Apuntad dónde: ese será el límite de esa articulación.</li>
-    <li>¿Gira el eje pero no la pieza? La cruceta está mal sujeta: arregladlo ahora.</li>
+    <li>¿Una pieza se mueve suelta, sin arrastrar el eje? Su cruceta está mal sujeta: arregladla ahora.</li>
     <li>Bajad el antebrazo: ¿la paleta llega a la mesa, por fuera de la base? Si no, cambiadla de agujero.</li>
   </ol>
 </div>
