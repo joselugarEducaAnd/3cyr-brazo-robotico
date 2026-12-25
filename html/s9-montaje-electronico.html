@@ -84,9 +84,18 @@
 
 <div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Paso 1 · Colocar el Arduino y cablear</p>
-  <p>El Arduino con el shield va <strong>en la mesa, al lado de la base</strong>. Encima no cabe, y el brazo chocaría con él.</p>
-  <svg viewBox="0 0 700 340" role="img" aria-label="Vista desde arriba: la base, el recorrido de la paleta, la pieza y, por fuera de ese recorrido, el Arduino con el shield" xmlns="http://www.w3.org/2000/svg">
-<rect x="0" y="0" width="700" height="340" fill="#fdfbf9"/>
+  <p>Todo va sobre vuestro <strong>tablero</strong> (42 × 30 cm). <strong>A la mesa no se pega nada</strong>: así no quedan restos y podéis llevar el brazo a
+  otro sitio, o guardarlo, sin desmontarlo.</p>
+  <p>El Arduino con el shield va <strong>al lado de la base</strong>. Encima no cabe, y el brazo chocaría con él.</p>
+  <svg viewBox="-10 -125 720 590" role="img" aria-label="Tablero visto desde arriba: la base cerca de un lado largo, el recorrido de la paleta, la pieza en el centro, una bandeja en cada extremo del recorrido y, por fuera de él, el Arduino con el shield" xmlns="http://www.w3.org/2000/svg">
+<rect x="-10" y="-125" width="720" height="590" fill="#fdfbf9"/>
+<rect x="80" y="-113.5" width="401" height="567" rx="4" fill="#f3e6cf" stroke="#a9834a" stroke-width="3"/>
+<text x="92" y="-86" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" fill="#66371e" font-weight="bold">tablero</text>
+<text x="92" y="-66" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#66371e">42 × 30 cm</text>
+<rect x="215" y="312" width="110" height="80" rx="5" fill="#fff" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="270" y="357" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="14" fill="#333">bandeja</text>
+<rect x="215" y="-52" width="110" height="80" rx="5" fill="#fff" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="270" y="-7" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="14" fill="#333">bandeja</text>
 <rect x="127.8" y="129.5" width="81.0" height="81.0" fill="#e9c9b2" stroke="#66371e" stroke-width="2" />
 <circle cx="175" cy="170" r="7" fill="#2f568a"/>
 <text x="166.9" y="199.7" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="14" fill="#66371e" font-weight="bold">base</text>
@@ -100,21 +109,23 @@
 <rect x="364.0" y="124.1" width="72.1" height="92.6" fill="#26303a" stroke="#111" stroke-width="2" rx="5"/>
 <text x="400.04499999999996" y="164.6" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#fff" font-weight="bold">Arduino</text>
 <text x="400.04499999999996" y="180.8" text-anchor="middle" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#fff" font-weight="bold">y shield</text>
-<text x="447.70000000000005" y="145.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">fuera de la base</text>
-<text x="447.70000000000005" y="161.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">y fuera del recorrido</text>
-<text x="447.70000000000005" y="177.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">de la paleta</text>
+<text x="494" y="145.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">fuera de la base</text>
+<text x="494" y="161.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">y fuera del recorrido</text>
+<text x="494" y="177.7" text-anchor="start" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">de la paleta</text>
 </svg>
   <p><a href="../content/resources/figura_planta.svg" target="_blank" rel="noopener" title="Ampliar la figura">Ampliar</a></p>
   <ol>
-    <li>Fijad la base a la mesa con cinta de doble cara.</li>
-    <li>Con el USB desconectado, bajad el antebrazo con la mano y girad el brazo. Marcad en la mesa <strong>por dónde pasa la
+    <li>Poned la base sobre el tablero como en el dibujo: cerca de un lado largo y centrada, para que el brazo pueda girar a los dos lados. Fijadla con
+    cinta de doble cara.</li>
+    <li>Con el USB desconectado, bajad el antebrazo con la mano y girad el brazo. Marcad a lápiz en el tablero <strong>por dónde pasa la
     paleta</strong>: ahí irá la pieza.</li>
     <li>El sensor de luz está en el shield. Acercad el Arduino a esa marca, de manera que la pieza quede delante del sensor y
     la paleta <strong>no toque el shield</strong>.</li>
     <li>Comprobad que los cables de los dos servos llegan sin quedar tirantes cuando el brazo gira.</li>
     <li>Comprobad que las patillas de abajo del shield <strong>no tocan la parte metálica del conector USB</strong>: si la tocan,
     hay un cortocircuito y algún pulsador deja de responder. Separad un poco el shield o poned cinta aislante sobre el USB.</li>
-    <li>Fijad el Arduino con cinta de doble cara, con el conector USB hacia fuera para poder enchufarlo.</li>
+    <li>Fijad el Arduino al tablero con cinta de doble cara, con el conector USB hacia el borde para poder enchufarlo.</li>
+    <li>Para mover el montaje, desconectad el USB y cogedlo siempre por el tablero, nunca por el brazo.</li>
   </ol>
   <p>Con el USB desconectado, conectad los dos servos al shield:</p>
   <svg viewBox="0 0 700 292" role="img" aria-label="Conexión de los servos al shield: cada servo va a un conector de tres pines serigrafiado D7, VCC, GND (base) y D8, VCC, GND (antebrazo); el cable naranja va al pin de señal, el rojo a VCC y el marrón a GND" xmlns="http://www.w3.org/2000/svg">
