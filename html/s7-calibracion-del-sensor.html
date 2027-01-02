@@ -106,12 +106,11 @@
     debajo <code>Esperar 300 milisegundos</code>. (Los dos bloques del puerto serie están en
     <em>Comunicaciones › Puerto serie</em>.)</li>
     <li>Subid el programa y abrid el <strong>monitor serie</strong> (el icono de la lupa), también a 9600.</li>
-    <li>Poned una <strong>pieza clara</strong> bajo el sensor. Apuntad el valor: ______</li>
-    <li>Poned una <strong>pieza oscura</strong>. Apuntad el valor: ______</li>
-    <li>Vuestro <strong>umbral</strong> es el punto medio entre los dos. Por ejemplo, si sale 700 y 300,
-    el umbral es <strong>500</strong>.</li>
+    <li>Poned una <strong>pieza clara</strong> delante del sensor. Apuntad el valor: ______</li>
+    <li>Poned una <strong>pieza oscura</strong> a la misma distancia. Apuntad el valor: ______</li>
+    <li>El punto medio entre los dos es un primer <strong>umbral</strong>, de prueba. Por ejemplo, si sale 700 y 300, el umbral es <strong>500</strong>. El vuestro lo sacáis en la tarea siguiente.</li>
   </ol>
-  <p><strong>Si los dos valores salen casi iguales</strong>, el sensor no distingue las piezas: acercadlo
+  <p><strong>Si los dos valores salen casi iguales</strong> (menos de 100 de diferencia), el sensor no distingue las piezas: acercadlo
   más, o usad piezas con más contraste (blanca y negra, no dos grises).</p>
 </div>
 
@@ -120,17 +119,17 @@
   <p>Una sola medida engaña: la luz cambia si alguien se pone delante o si se nubla. Haced la medida bien:</p>
   <ol>
     <li>Tomad <strong>tres lecturas</strong> con la pieza clara y <strong>tres</strong> con la oscura,
-    moviendo un poco la pieza cada vez.</li>
+    moviendo un poco la pieza cada vez. Apuntad las seis en un papel.</li>
     <li>Quedaos con la <strong>más baja de las claras</strong> y la <strong>más alta de las
     oscuras</strong>: son los casos más difíciles.</li>
-    <li>Vuestro umbral es el punto medio entre esos dos valores.</li>
+    <li>El punto medio entre esos dos valores es <strong>vuestro umbral</strong>. Olvidad el de prueba.</li>
   </ol>
 </div>
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea · El sensor avisa</p>
   <p>Ahora que conocéis vuestro umbral, que el Arduino lo use para decidir. Añadid al proyecto
-  <code>brazo sensor</code>, dentro de <strong>Bucle</strong>:</p>
+  <code>brazo sensor</code>, dentro de <strong>Bucle</strong> y debajo de lo que ya tenéis:</p>
   <ul>
     <li><strong>Si</strong> <code>Leer analógica Pin A1</code> &lt; vuestro umbral (con el primero de los dos
     <strong>=</strong> de <em>Lógica</em>, cambiado a &lt;) → pieza
@@ -142,7 +141,7 @@
   LED que se enciende.</p>
   <p><strong>Si queréis ir más allá:</strong> que el <strong>zumbador (pin 5)</strong> dé un pitido corto
   cuando la pieza sea oscura.</p>
-  <p>Este condicional será el corazón del clasificador: guardad el proyecto.</p>
+  <p>Este programa no se entrega, pero guardadlo: en la sesión 11 volveréis a montar su condicional en el clasificador.</p>
 </div>
 
 <div class="bloque bloque-nota">
@@ -155,8 +154,7 @@
   <p class="bloque-titulo">Qué se entrega hoy</p>
   <p>A la tarea <strong>«Reto: brazo robótico»</strong>, <strong>sin pulsar «Enviar tarea»</strong>:</p>
   <ul>
-    <li><code>brazo_umbral.txt</code> — un archivo de texto de tres líneas: el valor con pieza clara, el
-    valor con pieza oscura y el umbral que habéis elegido.</li>
+    <li><code>brazo_umbral.txt</code> — un archivo de texto de tres líneas: la lectura más baja de las claras, la más alta de las oscuras y vuestro umbral. Poned delante de cada número qué es (<em>clara</em>, <em>oscura</em>, <em>umbral</em>). Se hace con el editor de texto del ordenador, como <code>s8_sketch.txt</code> en la unidad de Arduino.</li>
   </ul>
 </div>
 </div>

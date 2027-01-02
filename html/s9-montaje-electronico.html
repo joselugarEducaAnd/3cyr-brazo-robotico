@@ -68,6 +68,7 @@
   <p>El brazo ya tiene su estructura. Hoy le ponéis el cerebro y los nervios: el <strong>Arduino con el
   shield</strong> y los <strong>cables</strong>. Y al final de la sesión, el programa que escribisteis en el
   banco de pruebas moverá por fin el brazo de verdad.</p>
+  <p>Mientras trabajáis os preguntaré qué hace cada cable, a qué pin va cada servo y qué movimiento produce. <strong>Cuenta para la nota</strong> y puedo preguntar a cualquiera del equipo, así que explicáoslo antes entre vosotros.</p>
 </div>
 
 <div class="bloque bloque-nota">
@@ -169,6 +170,7 @@
       <tr><td><strong>Antebrazo (GDL 2)</strong></td><td>pin <strong>8</strong></td><td>5V</td><td>GND</td></tr>
     </tbody>
   </table>
+  <p>El naranja lleva la orden, que es el ángulo al que tiene que ir el servo. El rojo y el marrón le dan la corriente. En el dibujo, VCC es lo mismo que 5V.</p>
   <p>Los pines <strong>7 y 8 son dos de los tres puertos libres del shield</strong> (el tercero es el A3,
   que no vais a usar): todo lo demás (LEDs, pulsadores, sensores) ya está ocupado. Lo tienes entero en la Chuleta.</p>
   <p>Recoged los cables con una brida o un trocito de cinta para que no se enganchen al girar el brazo.</p>
@@ -200,15 +202,16 @@
   <p class="bloque-titulo">Paso 3 · Vuestro programa, ahora en el brazo</p>
   <ol>
     <li>Abrid el proyecto <code>brazo movimiento</code> de la sesión 6. Antes de subirlo, poned la rueda del potenciómetro en el centro: así el antebrazo no da un golpe (si lo movéis con otro mando, dejadlo sin pulsar).</li>
-    <li>Moved cada mando <strong>muy despacio</strong> y mirad el brazo: ¿en qué ángulo empieza a rozar o
-    a chocar?</li>
-    <li>Apuntad los límites reales de cada articulación y dejad <strong>10° de margen</strong> antes de
-    cada tope.</li>
-    <li>Cambiad en el programa los ángulos de los pulsadores y el <code>mapear … a 30 150</code> por
-    vuestros límites.</li>
+    <li>Buscad en qué ángulo empieza a rozar o a chocar cada articulación:
+      <ul>
+        <li><strong>Con el potenciómetro:</strong> añadid <code>Iniciar Baudios</code> 9600 en Inicializar y <code>Enviar</code> con la variable <code>angulo</code> en Bucle, como en la sesión 7. Girad la rueda <strong>muy despacio</strong> y leed el ángulo en el monitor serie.</li>
+        <li><strong>Con los pulsadores:</strong> antes de subir el programa, cambiad vuestros dos ángulos por 80 y 100. Si no roza, probad con 70 y 110, y así de 10 en 10, sin pasar de los que decidisteis en la sesión 6.</li>
+      </ul>
+    </li>
+    <li>Apuntad los límites reales. Si algo roza, dejad <strong>10° de margen</strong> antes de ese tope. Hacia la mesa no hace falta tanto: parad justo antes de que la paleta la toque. Si no roza nada, valen los límites de la sesión 6.</li>
+    <li>Poned en el programa vuestros límites: en los ángulos de los pulsadores y en los dos últimos números del <code>mapear</code>.</li>
   </ol>
-  <p><strong>Resultado esperado:</strong> la base gira con los pulsadores y el antebrazo sube y baja con el
-  potenciómetro, sin chocar en ningún punto del recorrido.</p>
+  <p><strong>Resultado esperado:</strong> la base gira y el antebrazo sube y baja, cada uno con el mando que elegisteis en la sesión 6, sin chocar en ningún punto del recorrido.</p>
   <p>Guardad esos ángulos: os harán falta en el clasificador y en el portfolio.</p>
 </div>
 
@@ -216,10 +219,9 @@
   <p class="bloque-titulo">Qué se entrega hoy</p>
   <p>A la tarea <strong>«Reto: brazo robótico»</strong>, <strong>sin pulsar «Enviar tarea»</strong>:</p>
   <ul>
-    <li><code>brazo_cableado.jpg</code> — foto de cerca del shield donde se vean los cables en 7 y 8.</li>
+    <li><code>brazo_cableado.jpg</code> — foto de cerca del shield en la que se pueda seguir cada cable hasta su pin: los dos naranjas (7 y 8), los rojos y los marrones.</li>
     <li><code>brazo_articulado.mp4</code> — vídeo de unos 30 segundos (con el móvil si hoy lo he
-    autorizado, o con el del aula) con el brazo montado: la base gira
-    con los pulsadores y el antebrazo sube y baja con el potenciómetro, sin chocar en ningún punto. Con el
+    autorizado, o con el del aula) con el brazo montado: primero gira la base, después sube y baja el antebrazo y al final se mueven los dos a la vez, sin chocar. Con el
     <strong>papelito de iniciales y curso</strong>.</li>
   </ul>
 </div>

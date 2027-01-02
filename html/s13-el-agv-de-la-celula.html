@@ -118,8 +118,21 @@
 </div>
 
 <div class="bloque bloque-resuelto">
+  <p class="bloque-titulo">Cómo se pasa un programa al robot</p>
+  <p>Hoy lo haréis varias veces, siempre igual:</p>
+  <ol>
+    <li>Con el robot <strong>apagado y sobre la caja</strong>, conectad la micro:bit por USB.</li>
+    <li>La primera vez, pulsad los tres puntos junto a <strong>Descargar</strong> → <strong>Conectar
+    dispositivo</strong> y emparejadla.</li>
+    <li>Pulsad <strong>Descargar</strong>. (Si no conecta, se descarga un archivo <code>.hex</code>: arrastradlo a la
+    unidad <strong>MICROBIT</strong>.)</li>
+    <li>Desconectad el USB y encended el interruptor del robot.</li>
+  </ol>
+</div>
+
+<div class="bloque bloque-resuelto">
   <p class="bloque-titulo">Práctica guiada · El AGV sigue la línea</p>
-  <p>En pareja, con un robot y un ordenador.</p>
+  <p>En pareja, con un robot y un ordenador. Primero miráis qué ve un sensor y después los usáis.</p>
   <ol>
     <li>Entrad en <code>makecode.microbit.org</code> y abrid <strong>Nuevo proyecto</strong>. Llamadlo
     <code>agv linea</code>.</li>
@@ -128,12 +141,13 @@
     <strong>V2</strong>. <strong>Ojo:</strong> con la extensión de la versión 1 los motores y los
     sensores salen al revés.</li>
     <li>En <strong>al iniciar</strong>, poned <code>inicializar el Maqueen</code>.</li>
-    <li><strong>Primero, mirad qué ve el sensor.</strong> En <strong>para siempre</strong>, poned
-    <code>mostrar número</code> con <code>estado del sensor de línea M</code> dentro. Pasad el programa
-    al robot (paso 6) y moved el robot con la mano encima de la línea y encima del blanco. Apuntad qué
-    número da sobre la línea negra.</li>
-    <li>Ahora cambiad <strong>para siempre</strong> por el seguidor de línea, con un bloque
-    <strong>si … entonces … si no</strong> de tres casos (se amplía con el <strong>+</strong>).
+    <li>Calibrad los sensores de línea con el botón del robot: os enseño cómo y dónde al empezar.</li>
+    <li><strong>Mirad qué ve el sensor del medio.</strong> En <strong>para siempre</strong>, poned
+    <code>mostrar número</code> con <code>estado del sensor de línea M</code> dentro. Pasad el programa al robot y
+    movedlo con la mano, encima de la línea y encima del blanco. Apuntad qué número da sobre la línea negra. Si da
+    siempre el mismo, hay que calibrar otra vez.</li>
+    <li><strong>Ahora, el seguidor de línea.</strong> Quitad <code>mostrar número</code> y poned en <strong>para siempre</strong>
+    un bloque <strong>si … entonces … si no</strong> de tres casos (se amplía con el <strong>+</strong>).
     «El sensor ve la línea» se escribe con el bloque de comparar <code>0 = 0</code> de
     <em>Lógica</em>: a un lado, <code>estado del sensor de línea</code> con su sensor, y al otro, el número
     que apuntasteis sobre la línea negra.
@@ -144,18 +158,14 @@
         izquierda) → <code>detener motor izquierdo</code> y <code>activar motor derecho hacia adelante
         velocidad 50</code>: el robot gira hacia la izquierda.</li>
         <li><strong>Si no, si</strong> el sensor <code>R1</code> ve la línea → lo mismo, al revés.</li>
+        <li>El último <strong>si no</strong> se queda vacío.</li>
       </ul>
     </li>
-    <li><strong>Pasad el programa al robot:</strong> con el robot apagado y sobre la caja, conectad la
-    micro:bit por USB, pulsad los tres puntos junto a <strong>Descargar</strong> → <strong>Conectar
-    dispositivo</strong>, emparejadla y pulsad <strong>Descargar</strong>. (Si no conecta, pulsad
-    Descargar y arrastrad el archivo <code>.hex</code> a la unidad <strong>MICROBIT</strong>.)</li>
-    <li>Calibrad los sensores de línea <strong>sobre vuestra pista</strong> con el botón de calibración
-    del robot: os enseño cómo al empezar. Después desconectad el USB, encended el interruptor y poned el
-    robot en la línea.</li>
+    <li>Pasad el programa y poned el robot en la línea. Al final de la línea no se para solo: cogedlo antes de
+    que se escape.</li>
   </ol>
   <p><strong>Resultado esperado:</strong> el robot avanza siguiendo la línea y corrige solo en las curvas.
-  Si se sale en las curvas, bajad la velocidad.</p>
+  Si se sale, bajad la velocidad a 40 en todos los bloques de motor.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -163,38 +173,47 @@
   <p>Ahora es cosa vuestra: el AGV tiene que <strong>pararse si hay algo delante</strong> y seguir cuando
   se quite. ¿A qué distancia? Eso lo decidís vosotros, midiendo.</p>
   <ol>
-    <li>Mirad cómo mide el ultrasonidos: mostrad en la pantalla la <code>distancia en cm</code> y acercad
-    la mano o un estuche. Si da <strong>0</strong>, es que no le ha llegado el eco: pensad qué tiene que
-    hacer vuestro programa en ese caso.</li>
-    <li>Añadid al seguidor de línea la parada: <strong>si</strong> la distancia es menor que vuestra
-    distancia de detección → <code>detener dos motores</code>; <strong>si no</strong> → seguir la
-    línea. La <strong>distancia de detección</strong> es el número que ponéis en el programa: cuando el
+    
+    <li><strong>Añadid la parada.</strong> Poned en <strong>para siempre</strong> otro bloque <strong>si … si no</strong>: <strong>si</strong> la distancia es menor que vuestra
+    distancia de detección (de momento, poned 20) → <code>detener dos motores</code>; <strong>si no</strong> → el seguidor de línea entero, metido ahí dentro. La <strong>distancia de detección</strong> es el número que ponéis en el programa: cuando el
     ultrasonidos mide menos, el robot frena. La <strong>distancia de parada</strong> es a la que se queda
     de verdad del obstáculo, y suele ser menor, porque el robot sigue avanzando un poco mientras frena.
     <figure style="max-width:640px;margin:1em auto;"><a href="../content/resources/deteccion_y_parada.svg" target="_blank" rel="noopener" title="Ampliar la imagen"><img src="../content/resources/deteccion_y_parada.svg" alt="Un robot empieza a frenar lejos de un obstáculo, sigue avanzando un poco y se queda parado más cerca. La distancia de detección va del primer punto al obstáculo; la de parada, del segundo punto al obstáculo" style="max-width:640px;width:100%;height:auto;display:block;margin:0 auto;"></a><figcaption style="font-size:0.9em;margin-top:0.4em;">Las dos distancias se miden hasta el obstáculo, desde la parte de delante del robot. <a href="../content/resources/deteccion_y_parada.svg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption></figure>
     </li>
-    <li><strong>Medid.</strong> Poned un obstáculo en la pista (una caja plana), dejad que el robot avance
-    hacia él y medid con la regla a cuántos centímetros se queda parado. Repetidlo con al menos
-    <strong>dos velocidades</strong>: a más velocidad, más le cuesta frenar.</li>
-    <li><strong>Decidid</strong> la distancia de parada y la velocidad (y, con ellas, la distancia de
-    detección que ponéis en el programa). ¿Qué pasaría si una persona se
-    cruzara de repente? Apuntad vuestras medidas y vuestra decisión: van al portfolio.</li>
-    <li>Al final de la línea está la célula, y ahí el robot también tiene que pararse. Pensad qué ven los
-    sensores de línea cuando la línea se acaba, y usadlo.</li>
+    <li><strong>Ojo con el 0.</strong> Cuando no hay nada delante, el ultrasonidos puede dar 0, que también es menor que 20, y el robot
+    no arrancaría. Al empezar <strong>para siempre</strong>, guardad la distancia en una variable llamada <code>distancia</code> (se crea en <em>Variables</em>), y haced que la condición pida dos cosas, unidas con el bloque <strong>y</strong> de <em>Lógica</em>: que la variable sea mayor que 0 y que sea menor que vuestra distancia de detección.</li>
+    <li><strong>Medid.</strong> Poned un obstáculo en la pista (una caja plana). Dejad que el robot avance y medid con la regla a cuántos centímetros se queda parado. Repetidlo con
+    <strong>otra velocidad</strong>, cambiándola en todos los bloques de motor y sin tocar nada más, y apuntadlo:
+      <table class="tabla-datos">
+        <thead><tr><th>Velocidad</th><th>Distancia de detección (la del programa)</th><th>Distancia de parada (la de la regla)</th></tr></thead>
+        <tbody>
+          <tr><td>50</td><td>20 cm</td><td></td></tr>
+          <tr><td></td><td>20 cm</td><td></td></tr>
+        </tbody>
+      </table>
+    </li>
+    <li><strong>Decidid</strong> vuestra velocidad y vuestra distancia de parada, y cambiad la de detección hasta conseguirla. Pensad en los dos lados:
+      <ul>
+        <li>más velocidad lleva antes las piezas, pero necesita más sitio para frenar;</li>
+        <li>parar más lejos es más seguro si alguien se cruza, pero si es demasiado lejos el robot se parará por cosas que no le estorban.</li>
+      </ul>
+    </li>
+    <li><strong>Comprobadlo</strong> tres veces seguidas: el robot tiene que pararse siempre sin tocar el obstáculo. Apuntad
+    vuestras medidas, lo que habéis decidido y por qué: van al portfolio.</li>
+  
   </ol>
   <p><strong>Mínimo para dar la tarea por hecha:</strong> el robot sigue la línea, se para ante un
   obstáculo a la distancia que habéis decidido y vuelve a andar cuando se quita.</p>
-  <p><strong>Si queréis ir más allá:</strong> que el robot encienda sus luces mientras está parado por un
-  obstáculo, o que espere un par de segundos antes de volver a arrancar.</p>
+  <p><strong>Si queréis ir más allá:</strong> que el robot se pare también al final de la línea, donde está la célula (pensad qué ven los sensores cuando la línea se acaba); que encienda sus luces mientras está parado por un obstáculo, o que espere un par de segundos antes de volver a arrancar.</p>
 </div>
 
 <div class="bloque bloque-actividad">
   <p class="bloque-titulo">Tarea · El AGV en el portfolio</p>
-  <p>Ya en equipo, rellenad la sección 8 del portfolio, <strong>«El AGV de la célula»</strong>, con lo
+  <p>Ya en equipo, con los datos de un solo robot (si tenéis de dos, elegid uno), rellenad la sección 8 del portfolio, <strong>«El AGV de la célula»</strong>, con lo
   que habéis hecho y medido hoy: la tabla de velocidades y distancias, la distancia de parada que
   elegisteis y por qué, y la comparación entre vuestro brazo y el AGV (qué problema resuelve cada uno,
-  cómo sabe adónde tiene que ir y qué peligro tiene para las personas). Con vuestros datos: las frases
-  de esta página no sirven.</p>
+  cómo sabe adónde tiene que ir, qué peligro tiene para las personas y cómo se evita). Con vuestros datos: las frases de esta página no sirven.</p>
+  <p>Si os faltan los dibujos de la sesión 12 (volumen de trabajo y cables), hacedlos después.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -204,6 +223,7 @@
     <li><code>agv_bloques.png</code> — captura de los bloques de vuestro AGV, pegada en la sección 8.</li>
   </ul>
   <p>Antes de salir: robot <strong>apagado</strong> y en su caja.</p>
+  <p><strong>Para la sesión 14:</strong> traed el portfolio lo más completo posible y cada persona su <strong>reflexión individual</strong> escrita (sección 9). Ese día son las exposiciones y queda poco rato para escribir.</p>
 </div>
 
 </div>

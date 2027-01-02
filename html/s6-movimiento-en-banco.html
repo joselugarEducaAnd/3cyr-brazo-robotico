@@ -145,13 +145,14 @@
   <p>Ese bloque hace la regla de tres por vosotros: si el potenciómetro está a la mitad (unos 512),
   devuelve unos 90.</p>
   <ol>
+    <li>Seguid en el proyecto <code>brazo movimiento</code> y no borréis nada: los bloques nuevos van debajo de los que ya tenéis.</li>
     <li>Cread una variable llamada <code>angulo</code> (categoría <em>Variables</em>).</li>
     <li>En <strong>Bucle</strong>: <em>establecer</em> <code>angulo</code> a
     <code>mapear (Leer analógica Pin A0) de 0 1023 a 0 180</code>.</li>
     <li>Debajo: Servo Pin <strong>8</strong> · Grados <code>angulo</code> · Retardo <strong>50</strong>.</li>
   </ol>
   <p><strong>Resultado esperado:</strong> giráis la ruedecita despacio y el servo del antebrazo gira
-  siguiéndola. Si va a tirones, subid un poco el retardo.</p>
+  siguiéndola. Si va a tirones, subid el retardo a 100.</p>
 </div>
 
 <div class="bloque bloque-actividad">
@@ -180,11 +181,14 @@
   <ul>
     <li><strong>Qué mando mueve cada articulación, y por qué.</strong> ¿Qué movimiento necesita ir a
     sitios fijos y cuál necesita poder pararse en cualquier punto?</li>
-    <li><strong>Entre qué ángulos se mueve cada una.</strong> Sacad los límites de vuestro boceto: dónde
-    chocaría cada pieza. Las prácticas guiadas usan 45°, 135° y 30-150 como ejemplo; los vuestros salen
-    de vuestro brazo.</li>
+    <li><strong>Entre qué ángulos se mueve cada una.</strong> Las prácticas guiadas usan 45°, 135° y 30-150 como ejemplo; los vuestros salen de vuestros dibujos:
+      <ul>
+        <li><strong>La base:</strong> los ángulos que sacasteis en la sesión 2, el de la pieza y los de las dos bandejas. No necesita ir más allá.</li>
+        <li><strong>El antebrazo:</strong> usad el dibujo de perfil de la sesión 3. Trazad una línea horizontal por el eje del segundo servo y medid con un transportador el ángulo entre esa línea y el antebrazo. En horizontal, el servo está a 90°. Como todavía no sabéis hacia qué lado bajará, poned esos grados a los dos lados: si fueran 40, iría de 50 a 130.</li>
+      </ul>
+    </li>
   </ul>
-  <p>Escribid un programa en el que los dos servos funcionen <strong>a la vez</strong>, cada uno con el
+  <p>Las prácticas guiadas tal cual no valen como entrega. En el mismo proyecto, cambiad lo que haga falta para que los dos servos funcionen <strong>a la vez</strong>, cada uno con el
   mando que hayáis elegido y dentro de vuestros límites. Apuntad la decisión (qué mando mueve cada
   articulación, por qué y entre qué ángulos) junto al boceto: más adelante la pasaréis al portfolio,
   a la sección 6, «Programa».</p>
@@ -199,8 +203,7 @@
   <p>A la tarea <strong>«Reto: brazo robótico»</strong>, <strong>sin pulsar «Enviar tarea»</strong>:</p>
   <ul>
     <li><code>brazo_movimiento_bloques.png</code> — captura de vuestro programa completo.</li>
-    <li><code>brazo_movimiento.mp4</code> — vídeo de unos 30 segundos moviendo los dos servos con sus
-    mandos, grabado con el móvil si hoy lo he autorizado (si no, con el del aula). Que se vea el
+    <li><code>brazo_movimiento.mp4</code> — vídeo de unos 30 segundos moviendo los dos servos con sus mandos: primero uno, después el otro y al final los dos a la vez. Grabado con el móvil si hoy lo he autorizado (si no, con el del aula). Que se vea el
     <strong>papelito con las iniciales y el curso</strong>.</li>
   </ul>
   <p>Y guardad bien el proyecto <code>brazo movimiento</code>: lo cargaréis en el brazo cuando esté

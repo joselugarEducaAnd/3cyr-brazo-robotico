@@ -116,11 +116,12 @@
   el diagrama de flujo de vuestro clasificador, con rombos y rectángulos como el de la barrera. Tiene que
   responder a estas preguntas:</p>
   <ul>
-    <li>¿Qué comprueba el brazo antes de empezar con una pieza?</li>
-    <li>¿Qué mide y cómo decide si la pieza es clara u oscura? (con vuestro umbral de la sesión 7)</li>
+    <li>¿Cómo sabe el brazo que ya tiene una pieza delante y puede empezar? Lo más sencillo es avisarle con un pulsador. Si queréis que lo note él solo, medid antes qué valor da el sensor sin pieza: tiene que ser muy distinto de los otros dos.</li>
+    <li>¿Qué mide y cómo decide si la pieza es clara u oscura? (con un umbral, como en la sesión 7. Medidlo otra vez con <code>brazo sensor</code>, porque el sensor ha cambiado de sitio)</li>
     <li>¿Adónde gira la base con cada color? (con vuestros ángulos de la sesión 9)</li>
     <li>¿Cómo empuja la paleta la pieza y cómo vuelve el brazo a su sitio?</li>
   </ul>
+  <p><strong>Está bien si</strong> alguien de otro equipo sigue las flechas con el dedo y sabe qué hará el brazo con una pieza clara, con una oscura y cuando no hay ninguna. Desde cualquier rama se tiene que volver al principio.</p>
   <p><strong>Enseñádmelo antes de programar.</strong> Lo reviso con vosotros y, cuando esté bien,
   pasáis a la tarea siguiente.</p>
 </div>
@@ -151,7 +152,7 @@
     <thead><tr><th>Lo que pasa</th><th>Qué mirar</th></tr></thead>
     <tbody>
       <tr><td>Manda todas las piezas al mismo lado</td><td>el umbral está mal: vuelve a calibrar con el monitor serie</td></tr>
-      <tr><td>Hace el ciclo varias veces de un tirón</td><td>falta un <code>Esperar</code> al final, o soltáis el pulsador tarde</td></tr>
+      <tr><td>Hace el ciclo varias veces de un tirón</td><td>poned un <code>Esperar</code> de 1000 milisegundos al final del ciclo; si usáis un pulsador, soltadlo enseguida</td></tr>
       <tr><td>El brazo se pasa y choca</td><td>acercad al centro los ángulos de la base y comprobadlos con los límites que medisteis en la sesión 9</td></tr>
       <tr><td>Va bien y de pronto falla</td><td>¿ha cambiado la luz de la sala? Recalibrad</td></tr>
     </tbody>
